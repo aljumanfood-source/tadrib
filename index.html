@@ -607,7 +607,7 @@ const I = {
 /* ---------- navigation history ---------- */
 const NAV = [];
 let HIST = true;
-const snap = () => ({tab:UI.tab, cust:UI.cust, req:UI.req, stageF:UI.stageF, cityF:UI.cityF, q:UI.q, incF:UI.incF, invTab:UI.invTab, reqTab:UI.reqTab, reqStage:UI.reqStage, invSec:UI.invSec, prod:UI.prod, jsec:UI.jsec, jsub:UI.jsub, lc:UI.lc, li:UI.li, lq:UI.lq, liq:UI.liq, wsid:UI.wsid, blid:UI.blid});
+const snap = () => ({tab:UI.tab, cust:UI.cust, req:UI.req, stageF:UI.stageF, cityF:UI.cityF, q:UI.q, incF:UI.incF, invTab:UI.invTab, reqTab:UI.reqTab, reqStage:UI.reqStage, invSec:UI.invSec, prod:UI.prod, jsec:UI.jsec, jsub:UI.jsub, lc:UI.lc, li:UI.li, lq:UI.lq, liq:UI.liq, wsid:UI.wsid, blid:UI.blid, mid:UI.mid});
 function pushNav(){
   NAV.push(snap()); if(NAV.length>60) NAV.shift();
   if(HIST){ try{ history.pushState({w:NAV.length}, ''); }catch(e){ HIST=false; } }
@@ -1798,7 +1798,8 @@ const mEnd = x => x.end || x.date;
 const mRange = x => !!(x.date && x.end && x.end > x.date);
 const mDays = x => Math.max(1, isoDiff(mEnd(x), x.date) + 1);
 const mIn = (x, d) => !!x.date && x.date <= d && mEnd(x) >= d;
-const mProg = x => mRange(x) ? Math.min(1, (x.checks||[]).length / mDays(x)) : (x.done ? 1 : 0);
+const mDaily = x => mRange(x) && x.daily!==false; // multi-day with a tick per day
+const mProg = x => mDaily(x) ? Math.min(1, (x.checks||[]).length / mDays(x)) : (x.done ? 1 : 0);
 const mSort = xs => [...xs].sort((a,b) => (a.date||'9').localeCompare(b.date||'9') || (a.time||'').localeCompare(b.time||'') || (b.prio==='high') - (a.prio==='high'));
 const mChip = t => `<span class="blchip bl-t-${t}">${MT[t][0]}</span>`;
 const mWhere = x => [x.time, x.place].filter(Boolean).map(esc).join(' · ');
@@ -1807,15 +1808,16 @@ const mDayWord = n => n===1 ? 'يوم' : n===2 ? 'يومان' : n<=10 ? 'أيا�
 function mStatus(x){
   const t = ldate();
   if(x.done) return 'done';
+  if(x.st==='planned' || x.st==='active') return x.st; // set by hand in the form
   if(!x.date || x.date > t) return 'planned';
-  if(mEnd(x) < t) return mRange(x) ? 'done' : 'late';
+  if(mEnd(x) < t) return mDaily(x) && mProg(x) >= 1 ? 'done' : 'late';
   return 'active';
 }
 const MST = {planned:'مخطط', active:'جارٍ', done:'منجز', late:'متأخر'};
 const mSt = x => { const s = mStatus(x); return `<span class="blst ${s}">${MST[s]}</span>`; };
-const mBar = x => mRange(x) ? `<span class="row" style="gap:6px;margin:0"><span class="blbar grow"><i style="width:${Math.round(mProg(x)*100)}%"></i></span><small class="muted">${Math.round(mProg(x)*100)}%</small></span>` : '<span class="muted">—</span>';
+const mBar = x => mDaily(x) ? `<span class="row" style="gap:6px;margin:0"><span class="blbar grow"><i style="width:${Math.round(mProg(x)*100)}%"></i></span><small class="muted">${Math.round(mProg(x)*100)}%</small></span>` : '<span class="muted">—</span>';
 // ticked today? (a multi-day task is ticked per day)
-const mTicked = (x, d) => mRange(x) ? (x.checks||[]).includes(d) : !!x.done;
+const mTicked = (x, d) => mDaily(x) ? (x.checks||[]).includes(d) : !!x.done;
 const tkLeft = () => { const t = ldate(); return myT().filter(x => !x.done && x.date && x.date <= t && (mIn(x,t) || mEnd(x) < t) && !mTicked(x,t)).length; };
 
 /* home */
@@ -1855,6 +1857,7 @@ function homeRows(openReq){
 
 /* مهمة */
 function viewTasks(){
+  if(UI.mid){ const x = myT().find(y => y.id===UI.mid); if(x) return viewTaskItem(x); UI.mid = null; }
   const t = ldate(), tm1 = isoAdd(t, 1), all = myT(), F = UI.mF || '';
   const xs = mSort(all.filter(x => !F || x.type===F));
   const open = xs.filter(x => mStatus(x)!=='done');
@@ -1868,39 +1871,62 @@ function viewTasks(){
   const done = xs.filter(x => mStatus(x)==='done').reverse();
   const todayN = all.filter(x => mIn(x,t) && !x.done), todayDone = todayN.filter(x => mTicked(x,t)).length;
   const row = x => { const on = mTicked(x, t) || mStatus(x)==='done';
-    const sub = [mChip(x.type), x.date && !mIn(x,t) ? `<span>${fd(x.date)}</span>` : '', mRange(x) ? `<span>اليوم ${Math.max(1,Math.min(mDays(x), isoDiff(t, x.date)+1))} من ${mDays(x)}</span>` : '', mWhere(x) ? `<span>${mWhere(x)}</span>` : ''].join('');
+    const sub = [mChip(x.type), x.date && !mIn(x,t) ? `<span>${fd(x.date)}</span>` : '', mDaily(x) ? `<span>اليوم ${Math.max(1,Math.min(mDays(x), isoDiff(t, x.date)+1))} من ${mDays(x)}</span>` : '', mWhere(x) ? `<span>${mWhere(x)}</span>` : ''].join('');
     return `<div class="mrow ${on?'on':''} ${x.prio==='high'?'hi':''}">
       <button class="mchk" data-act="mh_tick" data-v="${x.id}" aria-pressed="${on}" aria-label="${on?'إلغاء الإنجاز':'تم'}">${on?I.check:''}</button>
-      <button class="grow mtx" data-act="mh_edit" data-v="${x.id}"><b><bdi>${esc(x.title)}</bdi></b><span class="msub">${sub}</span></button></div>`; };
+      <button class="grow mtx" data-act="mh_open" data-v="${x.id}"><b><bdi>${esc(x.title)}</bdi></b><span class="msub">${sub}</span></button></div>`; };
   const fil = [['','الكل'], ...Object.keys(MT).map(k => [k, MT[k][0]])].map(([k,l]) => `<button data-act="mh_f" data-v="${k}" aria-pressed="${F===k}">${l}</button>`).join('');
   const body = groups.filter(g => g[2].length).map(([k,l,g]) => `<h2 class="msec ${k==='late'?'bad':''}">${l}<span>${g.length}</span></h2><div class="mlist">${g.map(row).join('')}</div>`).join('');
   return `<h1 style="margin-bottom:2px">مهمة</h1><p class="small muted" style="margin:0">${hijriOf(t)} · ${todayN.length ? `أنجزت ${todayDone} من ${todayN.length} اليوم` : 'لا مهام لليوم بعد'}</p>
     ${todayN.length ? `<div class="tzprog"><i style="width:${Math.round(todayDone/todayN.length*100)}%"></i></div>` : '<div style="height:12px"></div>'}
-    <form class="mquick" id="mq"><input id="mqt" name="t" placeholder="أضف مهمة لليوم…" autocomplete="off" aria-label="عنوان المهمة"><button class="btn" type="submit" aria-label="إضافة">${I.plus}</button><button class="btn ghost" type="button" data-act="mh_new">تفاصيل</button></form>
+    <form class="mquick" id="mq"><input id="mqt" name="t" placeholder="أضف مهمة لليوم…" autocomplete="off" aria-label="عنوان المهمة"><button class="btn" type="submit" aria-label="إضافة سريعة">${I.plus}</button></form>
     <div class="blfil">${fil}</div>
-    ${body || `<div class="empty">لا مهام هنا. اكتب مهمة في الخانة أعلاه، أو اضغط «تفاصيل» لتسجيل درس أو مصابرة أو دورة أو زيارة بموعدها.</div>`}
-    ${done.length ? `<details class="mdone"><summary>المنجزة (${done.length})</summary><div class="mlist">${done.slice(0,60).map(row).join('')}</div></details>` : ''}`;
+    ${body || `<div class="empty">لا مهام هنا. اكتب مهمة في الخانة أعلاه، أو اضغط «إضافة مهمة» لتسجيل درس أو مصابرة أو دورة أو زيارة بتاريخها ووقتها ومكانها.</div>`}
+    ${done.length ? `<details class="mdone"><summary>المنجزة (${done.length})</summary><div class="mlist">${done.slice(0,60).map(row).join('')}</div></details>` : ''}
+    <div style="height:64px"></div><button class="fab" data-act="mh_new">${I.plus} إضافة مهمة</button>`;
+}
+function viewTaskItem(x){
+  const t = ldate(), n = mDays(x);
+  const grid = mDaily(x) && n <= 400 ? `<h2 style="font-size:.95rem;margin:14px 0 2px">أيام البرنامج · ${(x.checks||[]).length} من ${n}</h2>
+    <p class="small muted" style="margin:0">اضغط اليوم الذي أتممت فيه.</p>
+    <div class="bldays">${[...Array(n)].map((_,i) => { const d = isoAdd(x.date, i), on = (x.checks||[]).includes(d);
+      return `<button class="${on?'on':''} ${d>t?'fut':''} ${d===t?'now':''}" data-act="mh_day" data-v="${d}" aria-pressed="${on}" title="${fd(d)}">${i+1}</button>`; }).join('')}</div>` : '';
+  return `<h1><bdi>${esc(x.title)}</bdi></h1>
+    <div class="row" style="gap:6px;margin-bottom:10px">${mChip(x.type)}${mSt(x)}${x.prio==='high'?'<span class="chip amber">مهمة جدًا</span>':''}${mRange(x) ? `<span class="chip gray">${n} ${mDayWord(n)}</span>` : ''}</div>
+    <div class="card"><dl class="kv">${x.date ? `<dt>${mRange(x)?'يبدأ':'التاريخ'}</dt><dd>${fd(x.date)} · ${hijriOf(x.date)}</dd>` : '<dt>التاريخ</dt><dd>بلا موعد</dd>'}
+      ${mRange(x) ? `<dt>ينتهي</dt><dd>${fd(x.end)} · ${hijriOf(x.end)}</dd>` : ''}
+      <dt>الوقت</dt><dd>${x.time ? `<bdi>${esc(x.time)}</bdi>` : '—'}</dd><dt>المكان</dt><dd>${x.place ? `<bdi>${esc(x.place)}</bdi>` : '—'}</dd></dl>
+      ${mDaily(x) ? mBar(x) : ''}
+      ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}${grid}</div>
+    <div class="row"><button class="btn amber grow" data-act="mh_edit" data-v="${x.id}">تعديل</button>
+      <button class="btn ${x.done?'ghost':''}" style="flex:none" data-act="mh_tick" data-v="${x.id}" data-all="1">${x.done ? 'إعادة فتحها' : 'أنهيتها'}</button></div>`;
 }
 function mhForm(x){
   const ty = x ? x.type : (UI.mF || 'general');
   const types = Object.keys(MT).map(k => `<label class="bl-t-${k}"><input type="radio" name="type" value="${k}" ${k===ty?'checked':''}>${MT[k][0]}</label>`).join('');
+  const st = x ? (x.done ? 'done' : (x.st||'auto')) : 'auto';
   sheet(x ? 'تعديل المهمة' : 'مهمة جديدة', `
     <div class="bltypes">${types}</div>
-    <label class="field"><span>العنوان</span><input name="title" required value="${esc(x?.title||'')}" placeholder="مثال: درس الحب في القرآن الكريم"></label>
-    <div class="blrow2"><label class="field"><span>التاريخ</span><input type="date" name="date" value="${x ? (x.date||'') : ldate()}"></label>
-      <label class="field"><span>إلى تاريخ (للمصابرة والدورة)</span><input type="date" name="end" value="${x?.end||''}"></label></div>
+    <label class="field"><span>العنوان</span><input name="title" required value="${esc(x?.title||'')}" placeholder="مثال: مصابرة قيام الليل ٤٠ يومًا"></label>
+    <div class="blrow2"><label class="field"><span>يبدأ</span><input type="date" name="date" value="${x ? (x.date||'') : ldate()}"></label>
+      <label class="field"><span>ينتهي (للمدة)</span><input type="date" name="end" value="${x?.end||''}"></label></div>
     <div class="blrow2"><label class="field"><span>الوقت</span><input name="time" value="${esc(x?.time||'')}" placeholder="بعد الفجر، 8:30 م"></label>
       <label class="field"><span>المكان أو الرابط</span><input name="place" value="${esc(x?.place||'')}" placeholder="المسجد، زووم…"></label></div>
+    <div class="blrow2"><label class="field"><span>الحالة</span><select name="st">${[['auto','تلقائية حسب التاريخ'],['planned','مخطط'],['active','جارٍ'],['done','منجز']].map(([k,l]) => `<option value="${k}" ${k===st?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="field"><span>متابعة يومية</span><select name="daily"><option value="1">نعم، أعلّم كل يوم</option><option value="0" ${x ? (x.daily===false?'selected':'') : (ty==='lesson'||ty==='visit'?'selected':'')}>لا</option></select></label></div>
     <label class="field"><span>الأولوية</span><select name="prio"><option value="">عادية</option><option value="high" ${x?.prio==='high'?'selected':''}>مهمة جدًا</option></select></label>
-    <label class="field"><span>ملاحظات</span><textarea name="notes" rows="3">${esc(x?.notes||'')}</textarea></label>
+    <label class="field"><span>الورد والأهداف والملاحظات</span><textarea name="notes" rows="3">${esc(x?.notes||'')}</textarea></label>
     ${x ? `<button type="button" class="btn bad block" style="margin-bottom:10px" data-act="mh_del" data-v="${x.id}">حذف المهمة</button>` : ''}`,
   f => {
     const title = (f.title||'').trim(); if(!title){ toast('اكتب عنوان المهمة'); return false; }
     let end = f.date && f.end && f.end > f.date ? f.end : '';
-    const rec = {type:f.type||ty, title, date:f.date||'', end, time:(f.time||'').trim(), place:(f.place||'').trim(), prio:f.prio||'', notes:(f.notes||'').trim()};
+    const rec = {type:f.type||ty, title, date:f.date||'', end, time:(f.time||'').trim(), place:(f.place||'').trim(), prio:f.prio||'', notes:(f.notes||'').trim(),
+      st:f.st==='done' ? 'auto' : f.st, daily:f.daily!=='0', done:f.st==='done'};
     if(x){ Object.assign(x, rec); x.checks = (x.checks||[]).filter(d => end && d >= x.date && d <= end); toast('حُفظ التعديل'); }
-    else { myT().push({id:nid('m'), ...rec, done:false, checks:[]}); toast('أُضيفت المهمة'); }
+    else { myT().push({id:nid('m'), ...rec, checks:[]}); toast('أُضيفت المهمة'); }
   });
+  // lessons and visits usually need no daily tracking
+  if(!x){ const sf = $('#sf'); sf.addEventListener('change', e => { if(e.target.name==='type') sf.elements.daily.value = ['lesson','visit','general'].includes(e.target.value) ? '0' : '1'; }); }
 }
 
 /* مصابرة: read-only schedule built from مهمة */
@@ -1923,7 +1949,7 @@ function viewBlagh(){
     const cols = [['planned','مخطط'],['active','جارٍ'],['done','منجز']];
     body = `<div class="blboard">${cols.map(([s,l]) => { const ci = xs.filter(x => (mStatus(x)==='late' ? 'active' : mStatus(x))===s);
       return `<div class="blcol"><h3>${l}<span>${ci.length}</span></h3>${ci.map(x => `<button class="blcard" data-act="bl_view" data-v="${x.id}">
-        <span class="r">${mChip(x.type)}<span>${fd(x.date)}</span></span><b><bdi>${esc(x.title)}</bdi></b>${mRange(x) ? mBar(x) : ''}
+        <span class="r">${mChip(x.type)}<span>${fd(x.date)}</span></span><b><bdi>${esc(x.title)}</bdi></b>${mDaily(x) ? mBar(x) : ''}
         ${mWhere(x) ? `<span class="r"><span>${mWhere(x)}</span></span>` : ''}</button>`).join('') || '<div class="empty" style="padding:12px">—</div>'}</div>`; }).join('')}</div>`;
   }
   else {
@@ -1940,14 +1966,14 @@ function viewBlagh(){
 }
 function viewBlItem(x){
   const t = ldate(), n = mDays(x);
-  const grid = mRange(x) && n <= 400 ? `<h2 style="font-size:.95rem;margin:14px 0 2px">أيام البرنامج · ${(x.checks||[]).length} من ${n}</h2>
+  const grid = mDaily(x) && n <= 400 ? `<h2 style="font-size:.95rem;margin:14px 0 2px">أيام البرنامج · ${(x.checks||[]).length} من ${n}</h2>
     <div class="bldays ro">${[...Array(n)].map((_,i) => { const d = isoAdd(x.date, i), on = (x.checks||[]).includes(d);
       return `<span class="${on?'on':''} ${d>t?'fut':''} ${d===t?'now':''}" title="${fd(d)}">${i+1}</span>`; }).join('')}</div>` : '';
   return `<h1><bdi>${esc(x.title)}</bdi></h1>
     <div class="row" style="gap:6px;margin-bottom:10px">${mChip(x.type)}${mSt(x)}${mRange(x) ? `<span class="chip gray">${n} ${mDayWord(n)}</span>` : ''}</div>
     <div class="card"><dl class="kv"><dt>${mRange(x)?'يبدأ':'الموعد'}</dt><dd>${fd(x.date)} · ${hijriOf(x.date)}</dd>${mRange(x) ? `<dt>ينتهي</dt><dd>${fd(x.end)} · ${hijriOf(x.end)}</dd>` : ''}
       ${x.time ? `<dt>الوقت</dt><dd><bdi>${esc(x.time)}</bdi></dd>` : ''}${x.place ? `<dt>المكان</dt><dd><bdi>${esc(x.place)}</bdi></dd>` : ''}</dl>
-      ${mRange(x) ? mBar(x) : ''}
+      ${mDaily(x) ? mBar(x) : ''}
       ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}${grid}</div>
     <p class="small muted">لتعديل هذا البرنامج أو تعليم أيامه افتحه من «مهمة».</p>`;
 }
@@ -1999,13 +2025,17 @@ function mhAct(a, v, el){
   if(a==='mh_f'){ UI.mF = v || null; }
   else if(a==='mh_new'){ mhForm(null); const q = $('#mqt'); if(q && q.value.trim()) $('#sf').elements.title.value = q.value.trim(); return; }
   else if(a==='mh_edit'){ if(x) mhForm(x); return; }
+  else if(a==='mh_open'){ pushNav(); UI.tab = 'task'; UI.mid = v; window.scrollTo(0,0); }
+  else if(a==='mh_day'){ const y = myT().find(z => z.id===UI.mid); if(!y) return;
+    const c = y.checks ||= []; const i = c.indexOf(v); if(i>=0) c.splice(i,1); else { c.push(v); c.sort(); if(v===t) toast('بارك الله فيك'); } save(); }
   else if(a==='mh_del'){
     if(el.dataset.arm!=='1'){ el.dataset.arm = '1'; el.textContent = 'اضغط مرة أخرى للتأكيد'; return; }
     S.mh[SESSION] = myT().filter(y => y.id!==v); closeSheet(); save(); toast('حُذفت المهمة');
+    if(UI.mid===v){ UI.mid = null; goBack(); return; }
   }
   else if(a==='mh_tick'){ if(!x) return;
-    if(mRange(x) && mIn(x, t)){ const c = x.checks ||= []; const i = c.indexOf(t); if(i>=0) c.splice(i,1); else { c.push(t); c.sort(); toast('بارك الله فيك'); } }
-    else { x.done = !x.done; if(x.done){ x.doneAt = t; toast('أحسنت'); } }
+    if(!el.dataset.all && mDaily(x) && mIn(x, t)){ const c = x.checks ||= []; const i = c.indexOf(t); if(i>=0) c.splice(i,1); else { c.push(t); c.sort(); toast('بارك الله فيك'); } }
+    else { x.done = !x.done; x.st = 'auto'; if(x.done){ x.doneAt = t; toast('أحسنت'); } }
     save();
   }
   render();
@@ -2043,13 +2073,13 @@ document.addEventListener('click', e => {
   const a = el.dataset.act, v = el.dataset.v;
   if(a==='closesheet'){ if(e.target===el || el.tagName==='BUTTON') closeSheet(); return; }
   const NAVS = ['goli','golc','tab','open','goincomplete','gostage','goinv','opencust','openreq','gohome','goreqstage','goinvsec','openprod','gojsec','gojsub']; // sub-tabs and filters are not pages
-  if(NAVS.includes(a)){ if(a==='tab' && UI.tab===v && !UI.cust && !UI.req && !UI.stageF && !UI.incF && !UI.reqStage && !UI.invSec && !UI.prod && !UI.jsec && !UI.lc && !UI.blid) return; pushNav(); }
+  if(NAVS.includes(a)){ if(a==='tab' && UI.tab===v && !UI.cust && !UI.req && !UI.stageF && !UI.incF && !UI.reqStage && !UI.invSec && !UI.prod && !UI.jsec && !UI.lc && !UI.blid && !UI.mid) return; pushNav(); }
   if(a==='goback'){ goBack(); return; }
   if(a.startsWith('ws_')){ wsAct(a, v, el); return; }
   if(a.startsWith('bl_')){ blAct(a, v, el); return; }
   if(a.startsWith('mh_')){ mhAct(a, v, el); return; }
   if(a.startsWith('tk_')){ tkAct(a, v, el); return; }
-  if(a==='tab' || a==='open'){ UI.tab=v; UI.cust=null; UI.req=null; UI.reqStage=null; UI.blid=null; if(v==='cust' || v==='tz'){ UI.stageF=''; UI.incF=false; UI.cityF=''; UI.q=''; UI.jsec=null; UI.jsub=null; } if(v==='inv'){ UI.invSec=null; UI.prod=null; UI.wsid=null; } if(v==='learn'){ UI.lc=null; UI.li=null; UI.lq=''; } }
+  if(a==='tab' || a==='open'){ UI.tab=v; UI.cust=null; UI.req=null; UI.reqStage=null; UI.blid=null; UI.mid=null; if(v==='cust' || v==='tz'){ UI.stageF=''; UI.incF=false; UI.cityF=''; UI.q=''; UI.jsec=null; UI.jsub=null; } if(v==='inv'){ UI.invSec=null; UI.prod=null; UI.wsid=null; } if(v==='learn'){ UI.lc=null; UI.li=null; UI.lq=''; } }
   else if(a==='golc'){ UI.tab='learn'; UI.lc=v; UI.li=null; UI.liq=''; }
   else if(a==='goli'){ UI.tab='learn'; UI.li=v; }
   else if(a==='gojsec'){ UI.tab='tz'; UI.cust=null; UI.jsec=v; UI.jsub=null; }
