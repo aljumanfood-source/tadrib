@@ -444,6 +444,8 @@ header.top .iconbtn{color:var(--muted)}
 .mtx{background:none;border:0;padding:0;text-align:start;color:var(--text);min-width:0}
 .mtx b{display:block;font-size:.98rem;font-weight:600}
 .msub{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:.78rem;color:var(--muted);margin-top:3px}
+.mmore{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:1.3rem;line-height:1}
+.mmore:hover{background:var(--bg)}
 .mdone{margin-top:14px}
 .mdone summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:6px}
 .tkbtns{display:flex;flex-direction:column;gap:6px;flex:none}
@@ -1874,7 +1876,8 @@ function viewTasks(){
     const sub = [mChip(x.type), x.date && !mIn(x,t) ? `<span>${fd(x.date)}</span>` : '', mDaily(x) ? `<span>اليوم ${Math.max(1,Math.min(mDays(x), isoDiff(t, x.date)+1))} من ${mDays(x)}</span>` : '', mWhere(x) ? `<span>${mWhere(x)}</span>` : ''].join('');
     return `<div class="mrow ${on?'on':''} ${x.prio==='high'?'hi':''}">
       <button class="mchk" data-act="mh_tick" data-v="${x.id}" aria-pressed="${on}" aria-label="${on?'إلغاء الإنجاز':'تم'}">${on?I.check:''}</button>
-      <button class="grow mtx" data-act="mh_open" data-v="${x.id}"><b><bdi>${esc(x.title)}</bdi></b><span class="msub">${sub}</span></button></div>`; };
+      <button class="grow mtx" data-act="mh_open" data-v="${x.id}"><b><bdi>${esc(x.title)}</bdi></b><span class="msub">${sub}</span></button>
+      <button class="mmore" data-act="mh_menu" data-v="${x.id}" aria-label="تعديل أو حذف">⋯</button></div>`; };
   const fil = [['','الكل'], ...Object.keys(MT).map(k => [k, MT[k][0]])].map(([k,l]) => `<button data-act="mh_f" data-v="${k}" aria-pressed="${F===k}">${l}</button>`).join('');
   const body = groups.filter(g => g[2].length).map(([k,l,g]) => `<h2 class="msec ${k==='late'?'bad':''}">${l}<span>${g.length}</span></h2><div class="mlist">${g.map(row).join('')}</div>`).join('');
   return `<h1 style="margin-bottom:2px">مهمة</h1><p class="small muted" style="margin:0">${hijriOf(t)} · ${todayN.length ? `أنجزت ${todayDone} من ${todayN.length} اليوم` : 'لا مهام لليوم بعد'}</p>
@@ -1899,7 +1902,8 @@ function viewTaskItem(x){
       ${mDaily(x) ? mBar(x) : ''}
       ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}${grid}</div>
     <div class="row"><button class="btn amber grow" data-act="mh_edit" data-v="${x.id}">تعديل</button>
-      <button class="btn ${x.done?'ghost':''}" style="flex:none" data-act="mh_tick" data-v="${x.id}" data-all="1">${x.done ? 'إعادة فتحها' : 'أنهيتها'}</button></div>`;
+      <button class="btn ${x.done?'ghost':''}" style="flex:none" data-act="mh_tick" data-v="${x.id}" data-all="1">${x.done ? 'إعادة فتحها' : 'أنهيتها'}</button>
+      <button class="btn bad" style="flex:none" data-act="mh_del" data-v="${x.id}">حذف</button></div>`;
 }
 function mhForm(x){
   const ty = x ? x.type : (UI.mF || 'general');
@@ -2025,11 +2029,17 @@ function mhAct(a, v, el){
   if(a==='mh_f'){ UI.mF = v || null; }
   else if(a==='mh_new'){ mhForm(null); const q = $('#mqt'); if(q && q.value.trim()) $('#sf').elements.title.value = q.value.trim(); return; }
   else if(a==='mh_edit'){ if(x) mhForm(x); return; }
-  else if(a==='mh_open'){ pushNav(); UI.tab = 'task'; UI.mid = v; window.scrollTo(0,0); }
+  else if(a==='mh_menu'){ if(!x) return;
+    infoSheet(x.title, `<div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn amber block" data-act="mh_edit" data-v="${x.id}">تعديل المهمة</button>
+      <button class="btn ghost block" data-act="mh_open" data-v="${x.id}">فتح صفحة المهمة</button>
+      <button class="btn bad block" data-act="mh_del" data-v="${x.id}">حذف المهمة</button></div>`);
+    return; }
+  else if(a==='mh_open'){ closeSheet(); pushNav(); UI.tab = 'task'; UI.mid = v; window.scrollTo(0,0); }
   else if(a==='mh_day'){ const y = myT().find(z => z.id===UI.mid); if(!y) return;
     const c = y.checks ||= []; const i = c.indexOf(v); if(i>=0) c.splice(i,1); else { c.push(v); c.sort(); if(v===t) toast('بارك الله فيك'); } save(); }
   else if(a==='mh_del'){
-    if(el.dataset.arm!=='1'){ el.dataset.arm = '1'; el.textContent = 'اضغط مرة أخرى للتأكيد'; return; }
+    if(el.dataset.arm!=='1'){ el.dataset.arm = '1'; el.textContent = 'تأكيد الحذف؟ اضغط مرة أخرى'; return; }
     S.mh[SESSION] = myT().filter(y => y.id!==v); closeSheet(); save(); toast('حُذفت المهمة');
     if(UI.mid===v){ UI.mid = null; goBack(); return; }
   }
