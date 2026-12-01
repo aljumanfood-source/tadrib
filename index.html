@@ -446,6 +446,8 @@ header.top .iconbtn{color:var(--muted)}
 .msub{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:.78rem;color:var(--muted);margin-top:3px}
 .mmore{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:1.3rem;line-height:1}
 .mmore:hover{background:var(--bg)}
+.mimg{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--bg);margin-bottom:8px}
+.mthumb{flex:none;width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
 .mdone{margin-top:14px}
 .mdone summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:6px}
 .tkbtns{display:flex;flex-direction:column;gap:6px;flex:none}
@@ -547,7 +549,7 @@ function migrate(o){
   return o;
 }
 function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const o = JSON.parse(r); if(o && (o.v===3||o.v===4)) return migrate(o); } }catch(e){} return seed(); }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ try{ toast('تعذّر الحفظ: امتلأت ذاكرة التطبيق على هذا الجهاز. احذف بعض الصور ثم أعد المحاولة.'); }catch(_){} } }
 S = load(); S.role = 'admin'; S.products ||= [];
 S.seq = Math.max(S.seq||0, 1000); // keep new ids clear of imported ones
 if(!S.wsMig){ S.products=[]; S.vac=[]; S.mat=[]; S.wsMig=1; save(); }
@@ -1613,14 +1615,14 @@ function viewWorkshop(w){
 const rline = r => `<div class="row wrange"><label class="field grow"><span>من</span><input type="date" name="f" value="${esc(r.f||'')}" required></label>
   <label class="field grow"><span>إلى</span><input type="date" name="t" value="${esc(r.t||'')}"></label>
   <button type="button" class="btn ghost wrdel" data-act="ws_rdel" aria-label="حذف هذا التاريخ">✕</button></div>`;
-function compressImg(file){
+function compressImg(file, maxSide = 1100, cap = 190000){
   return new Promise((res, rej) => {
     const fr = new FileReader(); fr.onerror = rej;
     fr.onload = () => { const img = new Image(); img.onerror = rej; img.onload = () => {
-      let max = 1100, q = .82, out = '';
+      let max = maxSide, q = .82, out = '';
       for(let k=0; k<8; k++){ const sc = Math.min(1, max/Math.max(img.width, img.height)); const cv = document.createElement('canvas');
         cv.width = Math.round(img.width*sc); cv.height = Math.round(img.height*sc); const cx = cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height);
-        cx.drawImage(img, 0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', q); if(out.length < 190000) break; q = Math.max(.45, q-.1); max = Math.round(max*.85); }
+        cx.drawImage(img, 0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', q); if(out.length < cap) break; q = Math.max(.45, q-.1); max = Math.round(max*.85); }
       res(out); }; img.src = fr.result; };
     fr.readAsDataURL(file);
   });
@@ -1876,7 +1878,7 @@ function viewTasks(){
     const sub = [mChip(x.type), x.date && !mIn(x,t) ? `<span>${fd(x.date)}</span>` : '', mDaily(x) ? `<span>اليوم ${Math.max(1,Math.min(mDays(x), isoDiff(t, x.date)+1))} من ${mDays(x)}</span>` : '', mWhere(x) ? `<span>${mWhere(x)}</span>` : ''].join('');
     return `<div class="mrow ${on?'on':''} ${x.prio==='high'?'hi':''}">
       <button class="mchk" data-act="mh_tick" data-v="${x.id}" aria-pressed="${on}" aria-label="${on?'إلغاء الإنجاز':'تم'}">${on?I.check:''}</button>
-      <button class="grow mtx" data-act="mh_open" data-v="${x.id}"><b><bdi>${esc(x.title)}</bdi></b><span class="msub">${sub}</span></button>
+      ${x.img ? `<img class="mthumb" src="${esc(x.img)}" alt="">` : ''}<button class="grow mtx" data-act="mh_open" data-v="${x.id}"><b><bdi>${esc(x.title)}</bdi></b><span class="msub">${sub}</span></button>
       <button class="mmore" data-act="mh_menu" data-v="${x.id}" aria-label="تعديل أو حذف">⋯</button></div>`; };
   const fil = [['','الكل'], ...Object.keys(MT).map(k => [k, MT[k][0]])].map(([k,l]) => `<button data-act="mh_f" data-v="${k}" aria-pressed="${F===k}">${l}</button>`).join('');
   const body = groups.filter(g => g[2].length).map(([k,l,g]) => `<h2 class="msec ${k==='late'?'bad':''}">${l}<span>${g.length}</span></h2><div class="mlist">${g.map(row).join('')}</div>`).join('');
@@ -1900,7 +1902,8 @@ function viewTaskItem(x){
       ${mRange(x) ? `<dt>ينتهي</dt><dd>${fd(x.end)} · ${hijriOf(x.end)}</dd>` : ''}
       <dt>الوقت</dt><dd>${x.time ? `<bdi>${esc(x.time)}</bdi>` : '—'}</dd><dt>المكان</dt><dd>${x.place ? `<bdi>${esc(x.place)}</bdi>` : '—'}</dd></dl>
       ${mDaily(x) ? mBar(x) : ''}
-      ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}${grid}</div>
+      ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}
+      ${x.img ? `<img class="mimg" style="margin-top:12px" src="${esc(x.img)}" alt="صورة المهمة">` : ''}${grid}</div>
     <div class="row"><button class="btn amber grow" data-act="mh_edit" data-v="${x.id}">تعديل</button>
       <button class="btn ${x.done?'ghost':''}" style="flex:none" data-act="mh_tick" data-v="${x.id}" data-all="1">${x.done ? 'إعادة فتحها' : 'أنهيتها'}</button>
       <button class="btn bad" style="flex:none" data-act="mh_del" data-v="${x.id}">حذف</button></div>`;
@@ -1920,16 +1923,31 @@ function mhForm(x){
       <label class="field"><span>متابعة يومية</span><select name="daily"><option value="1">نعم، أعلّم كل يوم</option><option value="0" ${x ? (x.daily===false?'selected':'') : (ty==='lesson'||ty==='visit'?'selected':'')}>لا</option></select></label></div>
     <label class="field"><span>الأولوية</span><select name="prio"><option value="">عادية</option><option value="high" ${x?.prio==='high'?'selected':''}>مهمة جدًا</option></select></label>
     <label class="field"><span>الورد والأهداف والملاحظات</span><textarea name="notes" rows="3">${esc(x?.notes||'')}</textarea></label>
+    <div class="field"><span>صورة (اختيارية)</span>
+      <div id="mpv">${x?.img ? `<img class="mimg" src="${esc(x.img)}" alt="">` : ''}</div>
+      <div class="row" style="gap:8px"><label class="btn ghost grow" style="display:flex;align-items:center;justify-content:center;cursor:pointer"><span id="mflbl">${x?.img ? 'تغيير الصورة' : 'إضافة صورة'}</span><input type="file" accept="image/*" id="mfile" hidden></label>
+      <button type="button" class="btn bad" id="mprm" ${x?.img ? '' : 'hidden'}>إزالة</button></div>
+      <input type="hidden" name="img" id="mimgv" value="${esc(x?.img||'')}"></div>
     ${x ? `<button type="button" class="btn bad block" style="margin-bottom:10px" data-act="mh_del" data-v="${x.id}">حذف المهمة</button>` : ''}`,
   f => {
     const title = (f.title||'').trim(); if(!title){ toast('اكتب عنوان المهمة'); return false; }
+    if($('#sf').dataset.busy){ toast('انتظر حتى تجهز الصورة'); return false; }
     let end = f.date && f.end && f.end > f.date ? f.end : '';
     const rec = {type:f.type||ty, title, date:f.date||'', end, time:(f.time||'').trim(), place:(f.place||'').trim(), prio:f.prio||'', notes:(f.notes||'').trim(),
-      st:f.st==='done' ? 'auto' : f.st, daily:f.daily!=='0', done:f.st==='done'};
+      st:f.st==='done' ? 'auto' : f.st, daily:f.daily!=='0', done:f.st==='done', img:f.img||''};
     if(x){ Object.assign(x, rec); x.checks = (x.checks||[]).filter(d => end && d >= x.date && d <= end); toast('حُفظ التعديل'); }
     else { myT().push({id:nid('m'), ...rec, checks:[]}); toast('أُضيفت المهمة'); }
   });
   // lessons and visits usually need no daily tracking
+  const mf = $('#sf');
+  $('#mfile').addEventListener('change', async e => {
+    const file = e.target.files[0]; if(!file) return;
+    mf.dataset.busy = '1'; $('#mpv').innerHTML = '<p class="small muted">جارٍ تجهيز الصورة…</p>';
+    try{ const url = await compressImg(file, 900, 120000); $('#mimgv').value = url; $('#mpv').innerHTML = `<img class="mimg" src="${url}" alt="">`; $('#mprm').hidden = false; $('#mflbl').textContent = 'تغيير الصورة'; }
+    catch(err){ $('#mpv').innerHTML = ''; toast('تعذّرت قراءة الصورة'); }
+    delete mf.dataset.busy; e.target.value = '';
+  });
+  $('#mprm').addEventListener('click', () => { $('#mimgv').value = ''; $('#mpv').innerHTML = ''; $('#mprm').hidden = true; $('#mflbl').textContent = 'إضافة صورة'; });
   if(!x){ const sf = $('#sf'); sf.addEventListener('change', e => { if(e.target.name==='type') sf.elements.daily.value = ['lesson','visit','general'].includes(e.target.value) ? '0' : '1'; }); }
 }
 
@@ -1978,7 +1996,8 @@ function viewBlItem(x){
     <div class="card"><dl class="kv"><dt>${mRange(x)?'يبدأ':'الموعد'}</dt><dd>${fd(x.date)} · ${hijriOf(x.date)}</dd>${mRange(x) ? `<dt>ينتهي</dt><dd>${fd(x.end)} · ${hijriOf(x.end)}</dd>` : ''}
       ${x.time ? `<dt>الوقت</dt><dd><bdi>${esc(x.time)}</bdi></dd>` : ''}${x.place ? `<dt>المكان</dt><dd><bdi>${esc(x.place)}</bdi></dd>` : ''}</dl>
       ${mDaily(x) ? mBar(x) : ''}
-      ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}${grid}</div>
+      ${x.notes ? `<p style="margin:10px 0 0;white-space:pre-wrap">${esc(x.notes)}</p>` : ''}
+      ${x.img ? `<img class="mimg" style="margin-top:12px" src="${esc(x.img)}" alt="">` : ''}${grid}</div>
     <p class="small muted">لتعديل هذا البرنامج أو تعليم أيامه افتحه من «مهمة».</p>`;
 }
 
