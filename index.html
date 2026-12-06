@@ -462,6 +462,89 @@ header.top .iconbtn{color:var(--muted)}
 .bldays.ro span.on{background:#029966;border-color:#029966;color:#fff}
 .bldays.ro span.fut{opacity:.4}
 .bldays.ro span.now{outline:2px solid var(--amber);outline-offset:1px}
+/* سببا: المحفظة الشهرية */
+.sb{--sbr:var(--bad);--sbg:var(--ok);--sbt:var(--prim);--sba:var(--amber);--sbs:var(--air-soft)}
+.sb-tabs{display:flex;gap:6px;background:var(--air-soft);padding:4px;border-radius:12px;margin:0 0 14px}
+.sb-tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:600;color:var(--muted);min-height:44px;cursor:pointer}
+.sb-tabs button.on{background:var(--card);color:var(--prim);box-shadow:0 1px 3px #0002}
+.sb-nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sb-nav h2{flex:1;text-align:center;font-size:1.4rem;margin:0}
+.sb-chip{display:inline-block;font-size:.78rem;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--air-soft);color:var(--muted);vertical-align:middle;margin-inline-start:6px}
+.sb-chip.cur{color:var(--prim)}.sb-chip.lock{background:var(--bad-soft);color:var(--bad)}
+.sb-ib{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.3rem;cursor:pointer}
+.sb-ib:disabled{opacity:.35}
+.sb-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.sb-big{font-weight:700;font-size:clamp(2.6rem,12vw,3.8rem);line-height:1;white-space:nowrap;letter-spacing:-1px}
+.sb-big small{font-size:1.1rem;font-weight:500;color:var(--muted)}
+.sb-pos{color:var(--ok)}.sb-neg{color:var(--bad)}
+.sb-eq{color:var(--muted);margin:8px 0 14px;font-size:.92rem}
+.sb-br{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:.88rem;margin-top:6px}
+.sb-br .t{height:12px;background:var(--air-soft);border-radius:6px;overflow:hidden}.sb-br .t i{display:block;height:100%;border-radius:6px}
+.sb-br b{text-align:left;font-weight:500;white-space:nowrap}
+.sb-split{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--air-soft);margin-top:14px}.sb-split i{display:block;height:100%}
+.sb-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sb-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:5px;vertical-align:-1px}
+.sb-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sb-ch h2,.sb-ch h3{margin:0;font-size:1.15rem}
+.sb-tot{font-weight:700;white-space:nowrap}
+.sb-row{display:grid;grid-template-columns:minmax(0,1fr) 7em auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.sb-row:first-of-type{border-top:0}
+.sb-row.i3{grid-template-columns:minmax(0,1fr) 7em 9.5em auto}
+.sb input{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+.sb input[type=number]{text-align:left;direction:ltr}
+.sb input:disabled{background:transparent;border-color:transparent;opacity:1;color:var(--text)}
+.sb-nm{font-weight:600;padding:0 4px}
+.sb-rep{display:flex;align-items:center;gap:4px;font-size:.8rem;color:var(--muted);white-space:nowrap;min-height:44px}
+.sb .sb-rep input{width:18px;min-height:18px;accent-color:var(--prim)}
+.sb-x{border:0;background:none;color:var(--muted);font-size:1.3rem;width:36px;height:44px;border-radius:8px;cursor:pointer}
+.sb-note{font-size:.8rem;color:var(--muted);grid-column:1/-1;margin-top:-4px}
+.sb-up{color:var(--bad)}
+.sb-add{border:1px dashed var(--prim);background:none;color:var(--prim);border-radius:10px;padding:8px 14px;min-height:44px;margin-top:8px;cursor:pointer}
+.sb-btn{border:0;background:var(--prim);color:#fff;border-radius:10px;padding:8px 16px;font-weight:600;min-height:44px;white-space:nowrap;cursor:pointer}
+.sb-btn.gh{background:var(--air-soft);color:var(--text)}
+.sb-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sb-spb{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;border-top:4px solid var(--c)}
+.sb-spb .lb{font-weight:600}
+.sb-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px;margin-top:6px}
+.sb-two label{position:relative;display:block}
+.sb .sb-pc input{padding-left:26px}.sb-pc::after{content:"%";position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.sb .sb-rs input{padding-left:40px}.sb-rs::after{content:"ريال";position:absolute;left:7px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8rem}
+.sb-pay{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sb-pay:first-of-type{border-top:0}
+.sb .sb-pay input{width:7em}
+.sb-ok{color:var(--ok);font-weight:600;white-space:nowrap}.sb-est{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.sb-hd{font-size:.8rem;color:var(--muted)}
+.sb-empty{color:var(--muted);padding:6px 0}
+.sb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.sb-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sb-stat b{display:block;font-size:1.45rem;white-space:nowrap}.sb-stat span{font-size:.8rem;color:var(--muted)}
+.sb-cr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.sb-cr.fin{opacity:.7}
+.sb-crh{display:flex;align-items:center;gap:12px}
+.sb-rank{flex:none;width:40px;height:40px;border-radius:50%;background:var(--prim);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem}
+.fin .sb-rank{background:var(--ok)}
+.sb-crn{flex:1;display:flex;flex-direction:column}.sb-crn b{font-size:1.15rem;line-height:1.3}
+.sb-cra{text-align:left;display:flex;flex-direction:column}.sb-cra b{font-size:1.35rem;white-space:nowrap;line-height:1.2}
+.sb-prog{height:10px;background:var(--air-soft);border-radius:5px;overflow:hidden;margin:10px 0 6px}.sb-prog i{display:block;height:100%;background:var(--prim)}
+.sb-crm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:.88rem}
+.sb-nx{background:var(--air-soft);color:var(--prim);padding:3px 10px;border-radius:8px}
+.sb-cact{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.sb-cact .sb-btn:last-child{margin-inline-start:auto}
+.sb-ced{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.sb-adg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;margin:10px 0 4px}
+.sb-scroll{overflow-x:auto}
+.sb table{border-collapse:collapse;width:100%;font-size:.92rem}
+.sb th,.sb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sb th{font-weight:500;color:var(--muted);font-size:.8rem}
+.sb td.n,.sb th.n{text-align:left}
+.sb tr.c td{background:var(--air-soft)}
+@media(max-width:600px){
+ .sb-row,.sb-row.i3{grid-template-columns:minmax(0,1fr) 6.5em auto}
+ .sb-row.i3 .end{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+ .sb .sb-row.i3 .end input{width:auto;flex:1}
+ .sb-row .sb-rep{grid-row:2;grid-column:1/-1;min-height:28px}
+ .sb-sp{grid-template-columns:1fr}
+ .sb-adg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sb-adg .sb-btn{grid-column:1/-1}.sb-ced{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -611,7 +694,7 @@ const I = {
 /* ---------- navigation history ---------- */
 const NAV = [];
 let HIST = true;
-const snap = () => ({tab:UI.tab, cust:UI.cust, req:UI.req, stageF:UI.stageF, cityF:UI.cityF, q:UI.q, incF:UI.incF, invTab:UI.invTab, reqTab:UI.reqTab, reqStage:UI.reqStage, invSec:UI.invSec, prod:UI.prod, jsec:UI.jsec, jsub:UI.jsub, lc:UI.lc, li:UI.li, lq:UI.lq, liq:UI.liq, wsid:UI.wsid, blid:UI.blid, mid:UI.mid});
+const snap = () => ({tab:UI.tab, cust:UI.cust, req:UI.req, stageF:UI.stageF, cityF:UI.cityF, q:UI.q, incF:UI.incF, invTab:UI.invTab, reqTab:UI.reqTab, reqStage:UI.reqStage, invSec:UI.invSec, prod:UI.prod, jsec:UI.jsec, jsub:UI.jsub, lc:UI.lc, li:UI.li, lq:UI.lq, liq:UI.liq, wsid:UI.wsid, blid:UI.blid, mid:UI.mid, sbT:UI.sbT, sbV:UI.sbV, sbD:UI.sbD});
 function pushNav(){
   NAV.push(snap()); if(NAV.length>60) NAV.shift();
   if(HIST){ try{ history.pushState({w:NAV.length}, ''); }catch(e){ HIST=false; } }
@@ -928,6 +1011,7 @@ function render(){
   else if(UI.tab==='req') body = UI.req ? viewRequest() : viewRequests();
   else if(UI.tab==='learn') body = viewLearn();
   else if(UI.tab==='blagh') body = viewBlagh();
+  else if(UI.tab==='sb') body = viewSababa();
   app.innerHTML = `
     <header class="top">
       <button class="brand" data-act="gohome" aria-label="الشاشة الرئيسية">${I.home}</button>
@@ -1852,7 +1936,8 @@ function homeRows(openReq){
     ['tz','تزكية', I.sprout, `قيام الليل ${T.q[t] ? '✓ الليلة' : 'لم يُسجَّل الليلة'} · الذكر ${tkDzDone(t)} من ${T.dz.length}`, 0],
     ['inv','ورشة', I.board, 'ورش العمل والحضور', 0],
     ['learn','فكرة', I.idea, 'دوّن أفكارك وما تتعلمه', 0],
-    ['blagh','مصابرة', I.blagh, nextS ? 'القادم: '+esc(nextS.title) : 'جدول الدروس والمصابرات والدورات', 0]
+    ['blagh','مصابرة', I.blagh, nextS ? 'القادم: '+esc(nextS.title) : 'جدول الدروس والمصابرات والدورات', 0],
+    ['sb','سَبَبًا', I.wallet, sbHomeSub(), 0]
   ];
   if(!HIDE_REQ) rows.splice(3, 1, ['req','الطلبات', I.inbox, 'الطلبات الداخلية', openReq]);
   return `<div class="hrows">${rows.map(([k,n,ic,sub,b]) => `<button class="hrow" data-act="open" data-v="${k}">
@@ -2001,6 +2086,206 @@ function viewBlItem(x){
     <p class="small muted">لتعديل هذا البرنامج أو تعليم أيامه افتحه من «مهمة».</p>`;
 }
 
+/* سببا: المحفظة الشهرية (دخل، مصاريف، أقساط، فائض، ديون) */
+I.wallet = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5V18a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3"/><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v2.5"/><path d="M4 7.5h15a1 1 0 0 1 1 1V12h-4a2 2 0 0 0 0 4h4"/></svg>';
+const SB_MN = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const SB_EXP = ['صدقات','كهرباء','ماء','وقود','مؤنة البيت','إنترنت'];
+const sbFmt = n => Math.round(n).toLocaleString('en-US');
+const sbNum = v => { const x = parseFloat(String(v??'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,'')); return isFinite(x) && x > 0 ? Math.round(x*100)/100 : 0; };
+const sbUid = () => Math.random().toString(36).slice(2,9);
+const sbClone = o => JSON.parse(JSON.stringify(o));
+const sbSum = a => a.reduce((t,x) => t + (+x.a||0), 0);
+const sbCur = () => ldate().slice(0,7);
+const sbAdd = (k,n) => { let [y,m] = k.split('-').map(Number); m += n; y += Math.floor((m-1)/12); m = ((m-1)%12+12)%12+1; return y+'-'+String(m).padStart(2,'0'); };
+const sbDiff = (a,b) => { const [y1,m1] = a.split('-').map(Number), [y2,m2] = b.split('-').map(Number); return (y2-y1)*12 + (m2-m1); };
+const sbLab = k => { const [y,m] = k.split('-').map(Number); return SB_MN[m-1]+' '+y; };
+const sbLabS = k => { const [y,m] = k.split('-').map(Number); return SB_MN[m-1]+' '+String(y).slice(2); };
+const sbS = () => { S.sb ||= {}; return (S.sb[SESSION] ||= {start:sbCur(), inst:[], debts:[], pays:[], months:{[sbCur()]:{inc:[{id:'sal',n:'الراتب',a:0,rep:true,sal:true}], exp:SB_EXP.map(n => ({id:sbUid(), n, a:0, rep:true})), sp:{s:0,i:0,d:0}, closed:false}}}); };
+let sbDraft = {};
+function sbGetM(k){
+  const B = sbS(); if(B.months[k]) return B.months[k];
+  const ks = Object.keys(B.months).filter(x => x < k).sort();
+  if(!ks.length) return {inc:[{id:'sal',n:'الراتب',a:0,rep:true,sal:true}], exp:[], sp:{s:0,i:0,d:0}, closed:false};
+  const b = B.months[ks[ks.length-1]];
+  return {inc:sbClone(b.inc.filter(x => x.rep)), exp:sbClone(b.exp.filter(x => x.rep)), sp:{...b.sp}, closed:false};
+}
+const sbMat = k => { const B = sbS(); return B.months[k] || (B.months[k] = sbClone(sbGetM(k))); };
+const sbLater = k => { const B = sbS(); return Object.keys(B.months).filter(x => x > k && !B.months[x].closed).map(x => B.months[x]); };
+const sbInst = k => { const B = sbS(), m = B.months[k]; if(m && m.instSnap) return m.instSnap; return B.inst.filter(x => x.s <= k && k <= x.e).map(x => ({id:x.id, n:x.n, a:x.a, e:x.e})); };
+function sbTot(k){
+  const m = sbGetM(k), inc = sbSum(m.inc), exp = sbSum(m.exp) + sbSum(sbInst(k)), sur = inc - exp, p = Math.max(0, sur);
+  const r = v => Math.round(p*v)/100, s = r(m.sp.s), i = r(m.sp.i), d = r(m.sp.d);
+  return {inc, exp, sur, p, s, i, d, free:Math.max(0, Math.round((p-s-i-d)*100)/100)};
+}
+function sbClosePast(){
+  const B = sbS(); let ch = false;
+  for(let k = B.start; k < sbCur(); k = sbAdd(k,1)){ const m = sbMat(k); if(!m.closed){ m.instSnap = sbInst(k); m.closed = true; ch = true; } }
+  return ch;
+}
+const sbOpen = k => k >= sbCur() && !sbGetM(k).closed;
+const sbPaid = id => sbS().pays.filter(p => p.d===id).reduce((t,p) => t + p.a, 0);
+const sbDebts = () => sbS().debts.slice().sort((a,b) => (a.p-b.p) || a.n.localeCompare(b.n));
+function sbSched(){
+  const B = sbS(), c = sbCur(), bal = {}, plan = {}, by = {}, end = {}, left = {};
+  for(const d of B.debts){ bal[d.id] = Math.max(0, d.a - sbPaid(d.id)); plan[d.id] = []; }
+  for(const p of B.pays.slice().sort((a,b) => a.k < b.k ? -1 : 1)){ if(!plan[p.d]) continue; plan[p.d].push({k:p.k, a:p.a, paid:true}); (by[p.k] ||= []).push({d:p.d, a:p.a, paid:true}); end[p.d] = p.k; }
+  const ds = sbDebts(); let k = c;
+  for(let n = 0; n < 240 && ds.some(d => bal[d.id] > 0.004); n++, k = sbAdd(k,1)){
+    let b = sbTot(k).d;
+    if(k===c) b -= B.pays.filter(p => p.k===c).reduce((t,p) => t + p.a, 0);
+    b = Math.max(0, b);
+    for(const d of ds){ if(b <= 0) break; const a = Math.min(bal[d.id], b); if(a <= 0) continue;
+      plan[d.id].push({k, a, paid:false}); (by[k] ||= []).push({d:d.id, a, paid:false}); bal[d.id] -= a; b -= a; end[d.id] = k; }
+    if(b > 0 && !ds.some(d => bal[d.id] > 0.004)) left[k] = b;
+  }
+  for(const d of B.debts) if(bal[d.id] > 0.004) end[d.id] = null;
+  return {plan, by, end, left};
+}
+function sbHomeSub(){ const t = sbTot(sbCur()); return (t.sur < 0 ? 'عجز ' : 'الفائض ') + sbFmt(t.sur) + ' ريال هذا الشهر'; }
+
+function viewSababa(){
+  if(sbClosePast()) save();
+  if(!UI.sbV || UI.sbV < sbS().start) UI.sbV = sbCur() < sbS().start ? sbS().start : sbCur();
+  if(UI.sbD) return sbVSched(UI.sbD);
+  const T = UI.sbT || 'm';
+  const tabs = [['m','الشهر'],['d','الديون'],['l','السجل']].map(([k,l]) => `<button data-act="sb_tab" data-v="${k}" class="${T===k?'on':''}">${l}</button>`).join('');
+  return `<div class="sb"><h1 style="margin-bottom:2px">سَبَبًا</h1><p class="small muted" style="margin:0 0 12px">محفظتك الشهرية: دخل، مصاريف، فائض، وسداد الديون بترتيب الأولوية.</p>
+  <nav class="sb-tabs">${tabs}</nav>${T==='m' ? sbVMonth() : T==='d' ? sbVDebts() : sbVLog()}</div>`;
+}
+function sbRows(l, arr, ed, prev){
+  return arr.map(x => {
+    const p = prev && prev.find(y => y.n===x.n), up = p && x.a > p.a ? `<div class="sb-note sb-up">أعلى من الشهر الماضي بـ ${sbFmt(x.a-p.a)} ريال</div>` : '';
+    return `<div class="sb-row">${x.sal ? `<span class="sb-nm">${esc(x.n)}</span>` : `<input aria-label="الاسم" value="${esc(x.n)}" data-sbl="${l}" data-id="${x.id}" data-f="n" ${ed?'':'disabled'} placeholder="اسم البند">`}
+    <input type="number" inputmode="decimal" aria-label="المبلغ" value="${x.a||''}" placeholder="0" data-sbl="${l}" data-id="${x.id}" data-f="a" ${ed?'':'disabled'}>
+    ${x.sal ? '<span></span>' : `<label class="sb-rep"><input type="checkbox" data-sbl="${l}" data-id="${x.id}" data-f="rep" ${x.rep?'checked':''} ${ed?'':'disabled'}>شهريًا</label>`}
+    ${ed && !x.sal ? `<button class="sb-x" data-act="sb_del" data-l="${l}" data-v="${x.id}" aria-label="حذف">×</button>` : '<span></span>'}${up}</div>`;
+  }).join('') || '<p class="sb-empty">لا توجد بنود.</p>';
+}
+function sbVMonth(){
+  const B = sbS(), k = UI.sbV, c = sbCur(), m = sbGetM(k), t = sbTot(k), ed = sbOpen(k), inst = sbInst(k), sc = sbSched(), pv = k > B.start ? sbGetM(sbAdd(k,-1)) : null;
+  const st = m.closed ? '<span class="sb-chip lock">مقفل · للاطلاع فقط</span>' : k===c ? '<span class="sb-chip cur">الشهر الحالي</span>' : k > c ? '<span class="sb-chip">قادم · تقديري</span>' : '';
+  const mx = Math.max(t.inc, t.exp, 1), p = t.p || 1, seg = (v,cl) => `<i style="width:${v/p*100}%;background:var(${cl})"></i>`;
+  const spIn = (f,n,cl,am) => `<div class="sb-spb" style="--c:var(${cl})"><span class="lb">${n}</span><div class="sb-two">
+    <label class="sb-pc"><input type="number" inputmode="decimal" value="${m.sp[f] ? Math.round(m.sp[f]*10)/10 : ''}" placeholder="0" data-sbl="sp" data-f="${f}" ${ed&&t.p>0?'':'disabled'} aria-label="نسبة ${n}"></label>
+    <label class="sb-rs"><input type="number" inputmode="decimal" value="${am ? Math.round(am*100)/100 : ''}" placeholder="0" data-sbl="sp" data-u="a" data-f="${f}" ${ed&&t.p>0?'':'disabled'} aria-label="مبلغ ${n}"></label></div></div>`;
+  const used = m.sp.s + m.sp.i + m.sp.d;
+  const pays = (sc.by[k]||[]).map(r => { const d = B.debts.find(x => x.id===r.d); if(!d) return '';
+    if(r.paid) return `<div class="sb-pay"><span><b>${esc(d.n)}</b> · ${sbFmt(r.a)} ريال</span><span class="sb-ok">مدفوع ✓</span>${k===c ? `<button class="sb-btn gh" data-act="sb_undo" data-v="${r.d}">تراجع</button>` : '<span></span>'}</div>`;
+    if(k===c) return `<div class="sb-pay"><span><b>${esc(d.n)}</b> <span class="sb-hd">المقترح ${sbFmt(r.a)}</span></span><input type="number" inputmode="decimal" value="${esc(sbDraft[r.d] ?? Math.round(r.a*100)/100)}" data-sbpay="${r.d}" aria-label="المبلغ المدفوع"><button class="sb-btn" data-act="sb_done" data-v="${r.d}" data-a="${r.a}">تم</button></div>`;
+    return `<div class="sb-pay"><span><b>${esc(d.n)}</b> · ${sbFmt(r.a)} ريال</span><span class="sb-est">تقديري</span><span></span></div>`; }).join('');
+  return `<div class="sb-nav"><button class="sb-ib" data-act="sb_mon" data-v="-1" ${k<=B.start?'disabled':''} aria-label="الشهر السابق">›</button><h2>${sbLab(k)}${st}</h2><button class="sb-ib" data-act="sb_mon" data-v="1" ${sbDiff(c,k)>=36?'disabled':''} aria-label="الشهر التالي">‹</button></div>
+  <section class="sb-card">
+    <div class="sb-hd">${t.sur<0?'العجز':'الفائض'} هذا الشهر</div>
+    <div class="sb-big ${t.sur<0?'sb-neg':'sb-pos'}">${sbFmt(t.sur)} <small>ريال</small></div>
+    <div class="sb-eq">الدخل ${sbFmt(t.inc)} − المصاريف ${sbFmt(t.exp)}</div>
+    <div class="sb-br"><span>الدخل</span><div class="t"><i style="width:${t.inc/mx*100}%;background:var(--prim)"></i></div><b>${sbFmt(t.inc)}</b></div>
+    <div class="sb-br"><span>المصاريف</span><div class="t"><i style="width:${t.exp/mx*100}%;background:var(--amber)"></i></div><b>${sbFmt(t.exp)}</b></div>
+    <div class="sb-split">${seg(t.s,'--prim')}${seg(t.i,'--amber')}${seg(t.d,'--bad')}</div>
+    <div class="sb-leg"><span style="--c:var(--prim)">ادّخار ${sbFmt(t.s)}</span><span style="--c:var(--amber)">تثمير ${sbFmt(t.i)}</span><span style="--c:var(--bad)">قضاء دين ${sbFmt(t.d)}</span>${t.free>0?`<span style="--c:var(--line)">غير موزّع ${sbFmt(t.free)}</span>`:''}</div>
+  </section>
+  <section class="sb-card"><div class="sb-ch"><h3>الدخل</h3><span class="sb-tot">${sbFmt(t.inc)} ريال</span></div>
+    ${sbRows('inc', m.inc, ed, null)}${ed ? '<button class="sb-add" data-act="sb_add" data-l="inc">+ إضافة دخل</button>' : ''}</section>
+  <section class="sb-card"><div class="sb-ch"><h3>المصاريف الشهرية</h3><span class="sb-tot">${sbFmt(sbSum(m.exp))} ريال</span></div>
+    ${sbRows('exp', m.exp, ed, pv && pv.exp)}${ed ? '<button class="sb-add" data-act="sb_add" data-l="exp">+ إضافة مصروف</button>' : ''}</section>
+  <section class="sb-card"><div class="sb-ch"><h3>الأقساط الشهرية</h3><span class="sb-tot">${sbFmt(sbSum(inst))} ريال</span></div>
+    ${inst.map(x => { const g = B.inst.find(y => y.id===x.id), e2 = ed && g, left = sbDiff(k, x.e) + 1;
+      return `<div class="sb-row i3"><input aria-label="اسم القسط" value="${esc(x.n)}" data-sbl="inst" data-id="${x.id}" data-f="n" ${e2?'':'disabled'}>
+      <input type="number" inputmode="decimal" aria-label="القسط الشهري" value="${x.a||''}" placeholder="0" data-sbl="inst" data-id="${x.id}" data-f="a" ${e2?'':'disabled'}>
+      <label class="end"><span class="sb-hd">ينتهي</span><input type="month" value="${esc(x.e)}" min="${k}" data-sbl="inst" data-id="${x.id}" data-f="e" ${e2?'':'disabled'} aria-label="شهر نهاية القسط"></label>
+      ${e2 ? `<button class="sb-x" data-act="sb_del" data-l="inst" data-v="${x.id}" aria-label="حذف">×</button>` : '<span></span>'}
+      <div class="sb-note">${left > 1 ? `باقٍ ${left} أشهر مع هذا الشهر` : 'هذا آخر شهر للقسط'}</div></div>`; }).join('') || '<p class="sb-empty">لا أقساط في هذا الشهر.</p>'}
+    ${ed ? '<button class="sb-add" data-act="sb_addinst">+ قسط جديد</button>' : ''}</section>
+  <section class="sb-card"><div class="sb-ch"><h3>توزيع الفائض <span class="${t.free>0?'sb-pos':'sb-hd'}">(${sbFmt(t.free)} ريال)</span></h3><span class="sb-hd">${used < 99.95 ? `باقٍ ${Math.round((100-used)*10)/10}% دون توزيع` : 'مكتمل 100%'}</span></div>
+    <div class="sb-sp">${spIn('s','ادّخار','--prim',t.s)}${spIn('i','تثمير','--amber',t.i)}${spIn('d','قضاء دين','--bad',t.d)}</div>
+    <p class="sb-hd">اكتب النسبة أو المبلغ، والآخر يُحسب وحده. المجموع لا يتجاوز الفائض. ${t.sur<=0?'لا يوجد فائض هذا الشهر فلا توزيع.':''}</p></section>
+  <section class="sb-card"><div class="sb-ch"><h3>دفعات الديون</h3><span class="sb-tot">${sbFmt((sc.by[k]||[]).reduce((s,r) => s + r.a, 0))} ريال</span></div>
+    ${pays || `<p class="sb-empty">${B.debts.length ? 'لا دفعات في هذا الشهر.' : 'لا ديون مسجلة. أضفها من تبويب «الديون».'}</p>`}
+    ${sc.left[k] ? `<p class="sb-hd">بعد سداد كل الديون يبقى من حصة الدين ${sbFmt(sc.left[k])} ريال دون توزيع.</p>` : ''}
+    ${k > c && pays ? '<p class="sb-hd">زر «تم» يظهر حين يأتي هذا الشهر.</p>' : ''}</section>`;
+}
+function sbVDebts(){
+  const B = sbS(), sc = sbSched(), ds = sbDebts(), all = sbSum(B.debts), paid = B.pays.reduce((t,p) => t + p.a, 0), c = sbCur();
+  return `<div class="sb-stats"><div class="sb-stat"><span>مجموع الديون</span><b>${sbFmt(all)}</b></div><div class="sb-stat"><span>المدفوع فعلًا</span><b class="sb-pos">${sbFmt(paid)}</b></div><div class="sb-stat"><span>الباقي</span><b>${sbFmt(all-paid)}</b></div></div>
+  <div class="sb-ch"><h3>الدائنون حسب الأولوية</h3><span class="sb-hd">رتّبهم بالسهمين</span></div>
+  ${ds.map((d,ix) => { const pd = sbPaid(d.id), rest = Math.max(0, d.a-pd), pl = sc.plan[d.id], first = pl[0], e = sc.end[d.id], nx = pl.find(r => !r.paid), done = rest < 0.005, edt = UI.sbE===d.id;
+    return `<article class="sb-cr${done?' fin':''}">
+    <div class="sb-crh"><span class="sb-rank">${ix+1}</span><div class="sb-crn"><b>${esc(d.n)}</b><span class="sb-hd">${done ? 'سُدِّد بالكامل ✓' : first ? `من ${sbLabS(first.k)} إلى ${e ? sbLabS(e) : 'غير محدد'}` : 'لم يُجدول بعد'}</span></div>
+    <div class="sb-cra"><b>${sbFmt(rest)}</b><span class="sb-hd">باقٍ من ${sbFmt(d.a)}</span></div></div>
+    <div class="sb-prog"><i style="width:${d.a ? Math.min(100, pd/d.a*100) : 0}%"></i></div>
+    <div class="sb-crm">${nx ? `<span class="sb-nx">${nx.k===c ? 'دفعة هذا الشهر' : 'الدفعة القادمة'}: <b>${sbFmt(nx.a)} ريال</b> · ${sbLab(nx.k)}</span>` : done ? '' : '<span class="sb-hd">لا يوجد فائض مخصص للدين</span>'}<span class="sb-hd">مدفوع ${sbFmt(pd)}</span></div>
+    ${edt ? `<div class="sb-ced"><label><span class="sb-hd">اسم الدائن</span><input value="${esc(d.n)}" data-sbl="debt" data-id="${d.id}" data-f="n"></label><label><span class="sb-hd">قيمة الدين</span><input type="number" inputmode="decimal" value="${d.a}" data-sbl="debt" data-id="${d.id}" data-f="a"></label></div>` : ''}
+    <div class="sb-cact"><button class="sb-ib" data-act="sb_mv" data-d="-1" data-v="${d.id}" ${ix?'':'disabled'} aria-label="رفع الأولوية">↑</button><button class="sb-ib" data-act="sb_mv" data-d="1" data-v="${d.id}" ${ix<ds.length-1?'':'disabled'} aria-label="خفض الأولوية">↓</button>
+    <button class="sb-btn gh" data-act="sb_edit" data-v="${d.id}">${edt ? 'إغلاق التعديل' : 'تعديل'}</button>${edt && !pd ? `<button class="sb-btn gh" style="color:var(--bad)" data-act="sb_del" data-l="debt" data-v="${d.id}">حذف</button>` : ''}
+    <button class="sb-btn" data-act="sb_sched" data-v="${d.id}">جدول السداد</button></div></article>`; }).join('') || '<p class="sb-empty">لا ديون بعد. أضف أول دائن من الأسفل.</p>'}
+  <section class="sb-card"><h3 style="margin:0">إضافة دائن</h3><div class="sb-adg"><input id="sbnn" placeholder="اسم الدائن" aria-label="اسم الدائن"><input id="sbna" type="number" inputmode="decimal" placeholder="قيمة الدين" aria-label="قيمة الدين"><button class="sb-btn" data-act="sb_adddebt">إضافة</button></div>
+  <p class="sb-hd">يُضاف في آخر الترتيب، وتغيّر أولويته بالسهمين. يُسدَّد الأول حتى ينتهي ثم ينتقل الباقي إلى التالي في الشهر نفسه، والمبالغ القادمة تقديرية تتحدث وحدها.</p></section>`;
+}
+function sbVLog(){
+  const B = sbS(), c = sbCur(), ks = Object.keys(B.months).sort(); let endK = sbAdd(c,11); if(ks[ks.length-1] > endK) endK = ks[ks.length-1];
+  const sc = sbSched(); let rs = '', cs = 0, ci = 0;
+  for(let k = B.start; k <= endK; k = sbAdd(k,1)){ const t = sbTot(k), m = sbGetM(k), d = (sc.by[k]||[]).reduce((s,r) => s + r.a, 0); if(k <= c){ cs += t.s; ci += t.i; }
+    rs += `<tr class="${k===c?'c':''}"><td>${sbLabS(k)}</td><td class="n">${sbFmt(t.inc)}</td><td class="n">${sbFmt(t.exp)}</td><td class="n ${t.sur<0?'sb-neg':''}">${sbFmt(t.sur)}</td><td class="n">${sbFmt(t.s)}</td><td class="n">${sbFmt(t.i)}</td><td class="n">${sbFmt(d)}</td><td>${m.closed ? 'مقفل' : k===c ? 'حالي' : 'تقديري'}</td></tr>`; }
+  const yr = c.slice(0,4); let yi = 0, ye = 0; for(let k = yr+'-01'; k <= yr+'-12'; k = sbAdd(k,1)) if(k >= B.start){ const t = sbTot(k); yi += t.inc; ye += t.exp; }
+  return `<div class="sb-stats"><div class="sb-stat"><span>رصيد الادّخار حتى الآن</span><b>${sbFmt(cs)}</b></div><div class="sb-stat"><span>رصيد التثمير حتى الآن</span><b>${sbFmt(ci)}</b></div><div class="sb-stat"><span>دخل ${yr} (مع التقدير)</span><b>${sbFmt(yi)}</b></div><div class="sb-stat"><span>مصاريف ${yr} (مع التقدير)</span><b>${sbFmt(ye)}</b></div></div>
+  <section class="sb-card"><div class="sb-ch"><h3>الشهور</h3><span class="sb-hd">الشهور القادمة تقدير من آخر شهر</span></div>
+  <div class="sb-scroll"><table><thead><tr><th>الشهر</th><th class="n">الدخل</th><th class="n">المصاريف</th><th class="n">الفائض</th><th class="n">ادّخار</th><th class="n">تثمير</th><th class="n">ديون</th><th>الحالة</th></tr></thead><tbody>${rs}</tbody></table></div></section>`;
+}
+function sbVSched(id){
+  const B = sbS(), sc = sbSched(), d = B.debts.find(x => x.id===id); if(!d){ UI.sbD = null; return viewSababa(); }
+  let bal = d.a; const rows = sc.plan[id].map(r => { bal -= r.a; return {...r, b:bal}; }), e = sc.end[id];
+  return `<div class="sb"><h1 style="margin-bottom:2px">جدول سداد دين ${esc(d.n)}</h1><p class="small muted" style="margin:0 0 12px">المدفوع مؤكد، والقادم تقدير يتحدث مع الفائض.</p>
+  <div class="sb-stats"><div class="sb-stat"><span>قيمة الدين</span><b>${sbFmt(d.a)}</b></div><div class="sb-stat"><span>البداية</span><b style="font-size:1.05rem">${rows[0] ? sbLab(rows[0].k) : '—'}</b></div><div class="sb-stat"><span>النهاية</span><b style="font-size:1.05rem">${e ? sbLab(e) : 'غير محددة'}</b></div></div>
+  <section class="sb-card"><div class="sb-scroll"><table><thead><tr><th>الشهر</th><th class="n">المبلغ</th><th>الحالة</th><th class="n">الباقي بعدها</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${sbLab(r.k)}</td><td class="n">${sbFmt(r.a)}</td><td>${r.paid ? '<span class="sb-ok">مدفوع ✓</span>' : '<span class="sb-est">قادم</span>'}</td><td class="n">${sbFmt(Math.max(0,r.b))}</td></tr>`).join('') || '<tr><td colspan="4">لا دفعات مجدولة بعد: خصّص نسبة لقضاء الدين.</td></tr>'}
+  </tbody></table></div>${!e && rows.length ? '<p class="sb-hd">الفائض الحالي لا يكفي لإنهاء الدين خلال 20 سنة.</p>' : ''}</section>
+  <button class="sb-btn" data-act="sb_copy" data-v="${d.id}">نسخ الجدول نصًا لإرساله</button></div>`;
+}
+function sbText(id){
+  const sc = sbSched(), d = sbS().debts.find(x => x.id===id); let bal = d.a;
+  return `جدول سداد دين ${d.n}: ${sbFmt(d.a)} ريال\n` + sc.plan[id].map(r => { bal -= r.a; return `${sbLab(r.k)}: ${sbFmt(r.a)} ريال${r.paid ? ' (مدفوع)' : ''} · الباقي ${sbFmt(Math.max(0,bal))}`; }).join('\n') + (sc.end[id] ? `\nآخر دفعة: ${sbLab(sc.end[id])}` : '');
+}
+function sbAct(a, v, el){
+  const B = sbS(), l = el.dataset.l;
+  if(a==='sb_tab'){ UI.sbT = v; UI.sbE = null; }
+  else if(a==='sb_mon'){ UI.sbV = sbAdd(UI.sbV, +v); }
+  else if(a==='sb_add'){ const m = sbMat(UI.sbV), it = {id:sbUid(), n:'', a:0, rep:l==='exp'}; m[l].push(it); if(it.rep) sbLater(UI.sbV).forEach(mm => mm[l].push(sbClone(it)));
+    save(); render(); const x = document.querySelector(`input[data-id="${it.id}"][data-f="n"]`); if(x) x.focus(); return; }
+  else if(a==='sb_addinst'){ const it = {id:sbUid(), n:'قسط جديد', a:0, s:UI.sbV, e:sbAdd(UI.sbV,11)}; B.inst.push(it);
+    save(); render(); const x = document.querySelector(`input[data-id="${it.id}"][data-f="n"]`); if(x){ x.focus(); x.select(); } return; }
+  else if(a==='sb_del'){
+    if(l==='inst') B.inst = B.inst.filter(x => x.id!==v);
+    else if(l==='debt'){ B.debts = B.debts.filter(x => x.id!==v); UI.sbE = null; }
+    else { const m = sbMat(UI.sbV); m[l] = m[l].filter(x => x.id!==v); sbLater(UI.sbV).forEach(mm => mm[l] = mm[l].filter(x => x.id!==v)); }
+    toast('حُذف البند');
+  }
+  else if(a==='sb_adddebt'){ const n = $('#sbnn').value.trim(), am = sbNum($('#sbna').value); if(!n || !am){ toast('اكتب اسم الدائن والمبلغ'); return; }
+    B.debts.push({id:sbUid(), n, a:am, p:B.debts.reduce((m,x) => Math.max(m,x.p), 0) + 1}); }
+  else if(a==='sb_mv'){ const ds = sbDebts(), i = ds.findIndex(x => x.id===v), j = i + (+el.dataset.d); if(j < 0 || j >= ds.length) return; [ds[i],ds[j]] = [ds[j],ds[i]]; ds.forEach((x,n) => x.p = n+1); }
+  else if(a==='sb_edit'){ UI.sbE = UI.sbE===v ? null : v; }
+  else if(a==='sb_done'){ const d = B.debts.find(x => x.id===v); if(!d) return; const am = Math.min(sbNum(sbDraft[v] ?? el.dataset.a), d.a - sbPaid(v));
+    if(am <= 0) return; B.pays.push({d:v, k:sbCur(), a:am}); delete sbDraft[v]; toast('اعتُمدت الدفعة'); }
+  else if(a==='sb_undo'){ const i = B.pays.findIndex(p => p.d===v && p.k===sbCur()); if(i > -1) B.pays.splice(i,1); }
+  else if(a==='sb_sched'){ pushNav(); UI.sbD = v; save(); render(); window.scrollTo(0,0); return; }
+  else if(a==='sb_copy'){ const s = sbText(v); (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast('نُسخ الجدول'), () => toast('تعذّر النسخ على هذا الجهاز')); return; }
+  save(); render();
+}
+document.addEventListener('change', e => {
+  const t = e.target, l = t.dataset.sbl; if(!l) return;
+  const B = sbS(), id = t.dataset.id, f = t.dataset.f;
+  if(l==='sp'){ const m = sbMat(UI.sbV), o = ['s','i','d'].filter(x => x!==f).reduce((s,x) => s + m.sp[x], 0), P = sbTot(UI.sbV).p;
+    let v = sbNum(t.value); if(t.dataset.u==='a') v = P > 0 ? v/P*100 : 0; m.sp[f] = Math.round(Math.min(v, 100-o)*10000)/10000; }
+  else if(l==='inc' || l==='exp'){ const m = sbMat(UI.sbV), it = m[l].find(x => x.id===id); if(!it) return; const old = it[f];
+    const v = f==='rep' ? t.checked : f==='n' ? t.value.trim() : sbNum(t.value); it[f] = v;
+    sbLater(UI.sbV).forEach(mm => { const y = mm[l].find(x => x.id===id);
+      if(f==='rep'){ if(v && !y) mm[l].push(sbClone(it)); if(!v && y) mm[l] = mm[l].filter(x => x.id!==id); }
+      else if(y && y[f]===old) y[f] = v; }); }
+  else if(l==='inst'){ const it = B.inst.find(x => x.id===id); if(!it) return; it[f] = f==='a' ? sbNum(t.value) : f==='e' ? (t.value || it.e) : t.value.trim(); if(it.e < it.s) it.e = it.s; }
+  else if(l==='debt'){ const d = B.debts.find(x => x.id===id); if(!d) return; if(f==='n') d.n = t.value.trim() || d.n; if(f==='a') d.a = Math.max(sbNum(t.value), sbPaid(id)); }
+  save(); render();
+});
+document.addEventListener('input', e => { if(e.target.dataset.sbpay) sbDraft[e.target.dataset.sbpay] = e.target.value; });
+
+
 /* تزكية: قيام الليل ومصادر الذكر */
 const DZ_DEF = [['أذكار الصباح',1],['أذكار المساء',1],['الاستغفار',100],['الصلاة على النبي ﷺ',100],['التسبيح والتحميد والتكبير',100],['أذكار النوم',1]];
 const tkS = () => { S.tk ||= {}; const T = (S.tk[SESSION] ||= {q:{}, dl:{}, dz:null});
@@ -2102,13 +2387,14 @@ document.addEventListener('click', e => {
   const a = el.dataset.act, v = el.dataset.v;
   if(a==='closesheet'){ if(e.target===el || el.tagName==='BUTTON') closeSheet(); return; }
   const NAVS = ['goli','golc','tab','open','goincomplete','gostage','goinv','opencust','openreq','gohome','goreqstage','goinvsec','openprod','gojsec','gojsub']; // sub-tabs and filters are not pages
-  if(NAVS.includes(a)){ if(a==='tab' && UI.tab===v && !UI.cust && !UI.req && !UI.stageF && !UI.incF && !UI.reqStage && !UI.invSec && !UI.prod && !UI.jsec && !UI.lc && !UI.blid && !UI.mid) return; pushNav(); }
+  if(NAVS.includes(a)){ if(a==='tab' && UI.tab===v && !UI.cust && !UI.req && !UI.stageF && !UI.incF && !UI.reqStage && !UI.invSec && !UI.prod && !UI.jsec && !UI.lc && !UI.blid && !UI.mid && !UI.sbD) return; pushNav(); }
   if(a==='goback'){ goBack(); return; }
   if(a.startsWith('ws_')){ wsAct(a, v, el); return; }
   if(a.startsWith('bl_')){ blAct(a, v, el); return; }
   if(a.startsWith('mh_')){ mhAct(a, v, el); return; }
   if(a.startsWith('tk_')){ tkAct(a, v, el); return; }
-  if(a==='tab' || a==='open'){ UI.tab=v; UI.cust=null; UI.req=null; UI.reqStage=null; UI.blid=null; UI.mid=null; if(v==='cust' || v==='tz'){ UI.stageF=''; UI.incF=false; UI.cityF=''; UI.q=''; UI.jsec=null; UI.jsub=null; } if(v==='inv'){ UI.invSec=null; UI.prod=null; UI.wsid=null; } if(v==='learn'){ UI.lc=null; UI.li=null; UI.lq=''; } }
+  if(a.startsWith('sb_')){ sbAct(a, v, el); return; }
+  if(a==='tab' || a==='open'){ UI.tab=v; UI.cust=null; UI.req=null; UI.reqStage=null; UI.blid=null; UI.mid=null; UI.sbD=null; UI.sbE=null; if(v==='cust' || v==='tz'){ UI.stageF=''; UI.incF=false; UI.cityF=''; UI.q=''; UI.jsec=null; UI.jsub=null; } if(v==='inv'){ UI.invSec=null; UI.prod=null; UI.wsid=null; } if(v==='learn'){ UI.lc=null; UI.li=null; UI.lq=''; } }
   else if(a==='golc'){ UI.tab='learn'; UI.lc=v; UI.li=null; UI.liq=''; }
   else if(a==='goli'){ UI.tab='learn'; UI.li=v; }
   else if(a==='gojsec'){ UI.tab='tz'; UI.cust=null; UI.jsec=v; UI.jsub=null; }
