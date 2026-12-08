@@ -475,7 +475,23 @@ header.top .iconbtn{color:var(--muted)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sb{--prim:#E0B04A;--air-soft:#3A2F14}}
 :root[data-theme="dark"] .sb{--prim:#E0B04A;--air-soft:#3A2F14}
 .sbnav .in{grid-template-columns:repeat(3,1fr)!important}
-nav.tabs.sbnav button[aria-current="page"]{color:#B07D12}
+nav.tabs.sbnav{background:#8A6210;border-top:0;box-shadow:0 -6px 18px -10px rgba(90,60,0,.6)}
+nav.tabs.sbnav button{color:#F3E3BF;font-size:.82rem;font-weight:600;gap:3px;padding:10px 4px 9px}
+nav.tabs.sbnav button[aria-current="page"]{color:#fff}
+nav.tabs.sbnav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#F7ECD2}
+.sb-sub{margin:0 0 12px;color:var(--prim);font-weight:600;font-size:.92rem}
+.sb-row.sb-irow{grid-template-columns:minmax(0,1fr) 6.5em auto}
+.sb-iend{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-top:-2px}
+.sb .sb-iend input{width:auto;flex:1;min-height:36px;padding:4px 8px;font-size:14px}
+.sb-etiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sb-etile{display:flex;flex-direction:column;align-items:stretch;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.sb-etile.up{border-color:var(--bad)}
+.sb .sb-etile input.nm{background:transparent;border:0;text-align:center;font-weight:700;min-height:32px;padding:2px}
+.sb .sb-etile input.am{text-align:center;direction:ltr;font-size:1.15rem;font-weight:700;color:var(--prim);background:var(--card)}
+.sb-etile .ft{display:flex;align-items:center;justify-content:space-between}
+.sb-etile .ft .sb-rep{min-height:30px}.sb-etile .ft .sb-x{height:30px;width:30px}
+.sb-etile.add{justify-content:center;align-items:center;border:1.5px dashed var(--prim);background:none;color:var(--prim);font-size:1.6rem;min-height:120px;cursor:pointer}
+.sb-etile.add span{font-size:.9rem}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs.sbnav button[aria-current="page"]{color:#E0B04A}}
 :root[data-theme="dark"] nav.tabs.sbnav button[aria-current="page"]{color:#E0B04A}
 .sb-hero{text-align:center;background:linear-gradient(160deg,var(--card) 0%,var(--air-soft) 100%);border-color:color-mix(in srgb,var(--prim) 25%,var(--line))}
@@ -489,6 +505,8 @@ nav.tabs.sbnav button[aria-current="page"]{color:#B07D12}
 .sb-spb .lb{font-size:.88rem}
 .sb-sp .sb-two{grid-template-columns:1fr;gap:5px}
 .sb .sb-sp input{min-height:38px;padding:6px 8px;font-size:15px}
+.sb .sb-sp .sb-rs input{padding-left:28px;padding-right:4px}.sb-sp .sb-rs::after{font-size:.68rem;left:5px}
+.sb .sb-sp .sb-pc input{padding-left:20px;padding-right:4px}.sb-sp .sb-pc::after{left:6px}
 .sb-stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sb-stats.three .sb-stat{padding:10px}
 .sb-stats.three .sb-stat b{font-size:clamp(1rem,4.6vw,1.4rem)}
@@ -2210,7 +2228,7 @@ function viewSababa(){
   if(!UI.sbV || UI.sbV < sbS().start) UI.sbV = sbCur() < sbS().start ? sbS().start : sbCur();
   if(UI.sbD) return sbVSched(UI.sbD);
   const T = UI.sbT || 'm';
-  return `<div class="sb"><h1 style="margin-bottom:2px">سَبَبًا</h1><p class="small muted" style="margin:0 0 12px">محفظتك المالية، أدرها بحكمة</p>
+  return `<div class="sb"><h1 style="margin-bottom:2px">سَبَبًا</h1><p class="sb-sub">محفظتك المالية، أدرها بحكمة</p>
   ${T==='m' ? sbVMonth() : T==='d' ? sbVDebts() : sbVLog()}</div>`;
 }
 function sbRows(l, arr, ed, prev){
@@ -2246,14 +2264,19 @@ function sbVMonth(){
   </section>
   <section class="sb-card"><div class="sb-ch"><h3>الأقساط الشهرية</h3><span class="sb-tot">${sbFmt(sbSum(inst))} ريال</span></div>
     ${inst.map(x => { const g = B.inst.find(y => y.id===x.id), e2 = ed && g, left = sbDiff(k, x.e) + 1;
-      return `<div class="sb-row i3"><input aria-label="اسم القسط" value="${esc(x.n)}" data-sbl="inst" data-id="${x.id}" data-f="n" ${e2?'':'disabled'}>
+      return `<div class="sb-row sb-irow"><input aria-label="اسم القسط" value="${esc(x.n)}" data-sbl="inst" data-id="${x.id}" data-f="n" ${e2?'':'disabled'}>
       <input type="number" inputmode="decimal" aria-label="القسط الشهري" value="${x.a||''}" placeholder="0" data-sbl="inst" data-id="${x.id}" data-f="a" ${e2?'':'disabled'}>
-      <label class="end"><span class="sb-hd">ينتهي</span><input type="month" value="${esc(x.e)}" min="${k}" data-sbl="inst" data-id="${x.id}" data-f="e" ${e2?'':'disabled'} aria-label="شهر نهاية القسط"></label>
       ${e2 ? `<button class="sb-x" data-act="sb_del" data-l="inst" data-v="${x.id}" aria-label="حذف">×</button>` : '<span></span>'}
-      <div class="sb-note">${left > 1 ? `باقٍ ${left} أشهر مع هذا الشهر` : 'هذا آخر شهر للقسط'}</div></div>`; }).join('') || '<p class="sb-empty">لا أقساط في هذا الشهر.</p>'}
+      <div class="sb-iend"><span>ينتهي</span><input type="month" value="${esc(x.e)}" min="${k}" data-sbl="inst" data-id="${x.id}" data-f="e" ${e2?'':'disabled'} aria-label="شهر نهاية القسط"><span>${left > 1 ? `باقٍ ${left} أشهر` : 'آخر شهر'}</span></div></div>`; }).join('') || '<p class="sb-empty">لا أقساط في هذا الشهر.</p>'}
     ${ed ? '<button class="sb-add" data-act="sb_addinst">+ قسط جديد</button>' : ''}</section>
   <section class="sb-card"><div class="sb-ch"><h3>المصاريف الشهرية</h3><span class="sb-tot">${sbFmt(sbSum(m.exp))} ريال</span></div>
-    ${sbRows('exp', m.exp, ed, pv && pv.exp)}${ed ? '<button class="sb-add" data-act="sb_add" data-l="exp">+ إضافة مصروف</button>' : ''}</section>
+    <div class="sb-etiles">${m.exp.map(x => { const p0 = pv && pv.exp && pv.exp.find(y => y.n===x.n), up = p0 && x.a > p0.a;
+      return `<div class="sb-etile${up?' up':''}"><input class="nm" aria-label="اسم المصروف" value="${esc(x.n)}" data-sbl="exp" data-id="${x.id}" data-f="n" ${ed?'':'disabled'} placeholder="اسم المصروف">
+      <input class="am" type="number" inputmode="decimal" aria-label="المبلغ" value="${x.a||''}" placeholder="0" data-sbl="exp" data-id="${x.id}" data-f="a" ${ed?'':'disabled'}>
+      <div class="ft"><label class="sb-rep"><input type="checkbox" data-sbl="exp" data-id="${x.id}" data-f="rep" ${x.rep?'checked':''} ${ed?'':'disabled'}>شهريًا</label>${ed ? `<button class="sb-x" data-act="sb_del" data-l="exp" data-v="${x.id}" aria-label="حذف">×</button>` : ''}</div>
+      ${up ? `<span class="sb-up" style="font-size:.72rem">+${sbFmt(x.a-p0.a)} عن الشهر الماضي</span>` : ''}</div>`; }).join('')}
+      ${ed ? '<button class="sb-etile add" data-act="sb_add" data-l="exp">+<span>مصروف</span></button>' : ''}</div>
+    ${!m.exp.length && !ed ? '<p class="sb-empty">لا توجد مصاريف.</p>' : ''}</section>
   <section class="sb-card"><div class="sb-ch"><h3>توزيع الفائض</h3><span class="sb-hd">${used < 99.95 ? `باقٍ ${sbFmt(t.free)} ريال` : 'مكتمل ✓'}</span></div>
     <div class="sb-sp">${spIn('s','ادّخار','--sbt',t.s)}${spIn('i','تثمير','--amber',t.i)}${spIn('d','قضاء دين','--bad',t.d)}</div>
     <p class="sb-hd" style="text-align:center;margin:8px 0 0">${t.sur<=0?'لا يوجد فائض هذا الشهر.':'اكتب النسبة أو المبلغ.'}</p></section>
@@ -2281,7 +2304,6 @@ function sbVDebts(){
   const sum = !ds.length || rest < 0.005 ? '' : d0 <= 0 ? `<p class="sb-sum">لم تخصّص شيئًا من الفائض لقضاء الدين هذا الشهر، فلا يمكن حساب موعد الانتهاء. خصّص نسبة من «توزيع الفائض» في صفحة الشهر.</p>`
     : `<p class="sb-sum">تدفع للديون <b>${sbFmt(d0)} ريال</b> شهريًا، فينتهي الباقي (${sbFmt(rest)} ريال) ${last ? `في <b>${sbLab(last)}</b> بعد ${sbDiff(c,last)+1} شهرًا` : 'بعد أكثر من 20 سنة'}.${sbWhy().map(x => '<br>'+x).join('')}</p>`;
   return `<div class="sb-stats three"><div class="sb-stat"><span>مجموع الديون</span><b>${sbFmt(all)}</b></div><div class="sb-stat"><span>المدفوع فعلًا</span><b class="sb-pos">${sbFmt(paid)}</b></div><div class="sb-stat"><span>الباقي</span><b>${sbFmt(rest)}</b></div></div>
-  ${sum}
   <div class="sb-ch"><h3>الدائنون</h3><span class="sb-hd">اضغط الدائن للتفاصيل</span></div>
   <div class="sb-tiles">${ds.map((d,ix) => { const pd = sbPaid(d.id), r = Math.max(0, d.a-pd), done = r < 0.005, e = sc.end[d.id];
     return `<button class="sb-tile${done?' fin':''}" data-act="sb_sched" data-v="${d.id}"><span class="sb-rank">${ix+1}</span><b class="nm">${esc(d.n)}</b><b class="am">${sbFmt(r)}</b><span class="sb-hd">${done ? 'سُدِّد ✓' : e ? 'ينتهي '+sbLabS(e) : 'غير مجدول'}</span><i style="width:${d.a ? Math.min(100, pd/d.a*100) : 0}%"></i></button>`; }).join('') || '<p class="sb-empty">لا ديون بعد. أضف أول دائن من الأسفل.</p>'}</div>
