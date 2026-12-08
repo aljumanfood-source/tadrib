@@ -472,7 +472,14 @@ header.top .iconbtn{color:var(--muted)}
 .bldays.ro span.fut{opacity:.4}
 .bldays.ro span.now{outline:2px solid var(--amber);outline-offset:1px}
 /* سببا: المحفظة الشهرية */
-.sb{--sbr:var(--bad);--sbg:var(--ok);--sbt:var(--prim);--sba:var(--amber);--sbs:var(--air-soft)}
+.sb{--prim:#B07D12;--air-soft:#F7ECD2;--sbr:var(--bad);--sbg:var(--ok);--sbt:#1E9E8F;--sba:#E3A21A;--sbs:var(--air-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sb{--prim:#E0B04A;--air-soft:#3A2F14}}
+:root[data-theme="dark"] .sb{--prim:#E0B04A;--air-soft:#3A2F14}
+.sb-ttl{text-align:center;font-size:1.15rem;margin:0 0 10px;color:var(--prim)}
+.sb table.sb-lg{table-layout:fixed;width:100%;font-size:.85rem}
+.sb table.sb-lg th,.sb table.sb-lg td{text-align:center;padding:9px 2px;overflow:hidden;text-overflow:ellipsis}
+.sb table.sb-lg th:first-child{width:22%}
+.sb table.sb-lg th{font-size:.74rem;white-space:normal;overflow:visible;line-height:1.3;vertical-align:bottom}
 .sb-tabs{display:flex;gap:6px;background:var(--air-soft);padding:4px;border-radius:12px;margin:0 0 14px}
 .sb-tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:600;color:var(--muted);min-height:44px;cursor:pointer}
 .sb-tabs button.on{background:var(--card);color:var(--prim);box-shadow:0 1px 3px #0002}
@@ -2122,7 +2129,10 @@ const sbAdd = (k,n) => { let [y,m] = k.split('-').map(Number); m += n; y += Math
 const sbDiff = (a,b) => { const [y1,m1] = a.split('-').map(Number), [y2,m2] = b.split('-').map(Number); return (y2-y1)*12 + (m2-m1); };
 const sbLab = k => { const [y,m] = k.split('-').map(Number); return SB_MN[m-1]+' '+y; };
 const sbLabS = k => { const [y,m] = k.split('-').map(Number); return SB_MN[m-1]+' '+String(y).slice(2); };
-const sbS = () => { S.sb ||= {}; return (S.sb[SESSION] ||= {start:sbCur(), inst:[], debts:[], pays:[], months:{[sbCur()]:{inc:[{id:'sal',n:'الراتب',a:0,rep:true,sal:true}], exp:SB_EXP.map(n => ({id:sbUid(), n, a:0, rep:true})), sp:{s:0,i:0,d:0}, closed:false}}}); };
+/* debts set up for a user by the owner; added once, the first time that user opens سَبَبًا with no debts */
+const SB_SEED = {'فهد':[['علي',6450],['حمد',1700],['أحمد',1000],['خميس',2030],['آسيا',1800],['فهد',100],['خليل',640],['نصر',500],['سعيد',150],['حمود',150],['بخيت',200],['رائد',300]]};
+const sbS = () => { const B = sbS0(); if(!B.seeded && SB_SEED[SESSION]){ if(!B.debts.length) SB_SEED[SESSION].forEach(([n,a],i) => B.debts.push({id:sbUid(), n, a, p:i+1})); B.seeded = true; save(); } return B; };
+const sbS0 = () => { S.sb ||= {}; return (S.sb[SESSION] ||= {start:sbCur(), inst:[], debts:[], pays:[], months:{[sbCur()]:{inc:[{id:'sal',n:'الراتب',a:0,rep:true,sal:true}], exp:SB_EXP.map(n => ({id:sbUid(), n, a:0, rep:true})), sp:{s:0,i:0,d:0}, closed:false}}}); };
 let sbDraft = {};
 function sbGetM(k){
   const B = sbS(); if(B.months[k]) return B.months[k];
@@ -2171,7 +2181,7 @@ function viewSababa(){
   if(UI.sbD) return sbVSched(UI.sbD);
   const T = UI.sbT || 'm';
   const tabs = [['m','الشهر'],['d','الديون'],['l','السجل']].map(([k,l]) => `<button data-act="sb_tab" data-v="${k}" class="${T===k?'on':''}">${l}</button>`).join('');
-  return `<div class="sb"><h1 style="margin-bottom:2px">سَبَبًا</h1><p class="small muted" style="margin:0 0 12px">محفظتك الشهرية: دخل، مصاريف، فائض، وسداد الديون بترتيب الأولوية.</p>
+  return `<div class="sb"><h1 style="margin-bottom:2px">سَبَبًا</h1><p class="small muted" style="margin:0 0 12px">محفظتك المالية، أدرها بحكمة</p>
   <nav class="sb-tabs">${tabs}</nav>${T==='m' ? sbVMonth() : T==='d' ? sbVDebts() : sbVLog()}</div>`;
 }
 function sbRows(l, arr, ed, prev){
@@ -2202,8 +2212,8 @@ function sbVMonth(){
     <div class="sb-eq">الدخل ${sbFmt(t.inc)} − المصاريف ${sbFmt(t.exp)}</div>
     <div class="sb-br"><span>الدخل</span><div class="t"><i style="width:${t.inc/mx*100}%;background:var(--prim)"></i></div><b>${sbFmt(t.inc)}</b></div>
     <div class="sb-br"><span>المصاريف</span><div class="t"><i style="width:${t.exp/mx*100}%;background:var(--amber)"></i></div><b>${sbFmt(t.exp)}</b></div>
-    <div class="sb-split">${seg(t.s,'--prim')}${seg(t.i,'--amber')}${seg(t.d,'--bad')}</div>
-    <div class="sb-leg"><span style="--c:var(--prim)">ادّخار ${sbFmt(t.s)}</span><span style="--c:var(--amber)">تثمير ${sbFmt(t.i)}</span><span style="--c:var(--bad)">قضاء دين ${sbFmt(t.d)}</span>${t.free>0?`<span style="--c:var(--line)">غير موزّع ${sbFmt(t.free)}</span>`:''}</div>
+    <div class="sb-split">${seg(t.s,'--sbt')}${seg(t.i,'--amber')}${seg(t.d,'--bad')}</div>
+    <div class="sb-leg"><span style="--c:var(--sbt)">ادّخار ${sbFmt(t.s)}</span><span style="--c:var(--amber)">تثمير ${sbFmt(t.i)}</span><span style="--c:var(--bad)">قضاء دين ${sbFmt(t.d)}</span>${t.free>0?`<span style="--c:var(--line)">غير موزّع ${sbFmt(t.free)}</span>`:''}</div>
   </section>
   <section class="sb-card"><div class="sb-ch"><h3>الدخل</h3><span class="sb-tot">${sbFmt(t.inc)} ريال</span></div>
     ${sbRows('inc', m.inc, ed, null)}${ed ? '<button class="sb-add" data-act="sb_add" data-l="inc">+ إضافة دخل</button>' : ''}</section>
@@ -2218,7 +2228,7 @@ function sbVMonth(){
       <div class="sb-note">${left > 1 ? `باقٍ ${left} أشهر مع هذا الشهر` : 'هذا آخر شهر للقسط'}</div></div>`; }).join('') || '<p class="sb-empty">لا أقساط في هذا الشهر.</p>'}
     ${ed ? '<button class="sb-add" data-act="sb_addinst">+ قسط جديد</button>' : ''}</section>
   <section class="sb-card"><div class="sb-ch"><h3>توزيع الفائض <span class="${t.free>0?'sb-pos':'sb-hd'}">(${sbFmt(t.free)} ريال)</span></h3><span class="sb-hd">${used < 99.95 ? `باقٍ ${Math.round((100-used)*10)/10}% دون توزيع` : 'مكتمل 100%'}</span></div>
-    <div class="sb-sp">${spIn('s','ادّخار','--prim',t.s)}${spIn('i','تثمير','--amber',t.i)}${spIn('d','قضاء دين','--bad',t.d)}</div>
+    <div class="sb-sp">${spIn('s','ادّخار','--sbt',t.s)}${spIn('i','تثمير','--amber',t.i)}${spIn('d','قضاء دين','--bad',t.d)}</div>
     <p class="sb-hd">اكتب النسبة أو المبلغ، والآخر يُحسب وحده. المجموع لا يتجاوز الفائض. ${t.sur<=0?'لا يوجد فائض هذا الشهر فلا توزيع.':''}</p></section>
   <section class="sb-card"><div class="sb-ch"><h3>دفعات الديون</h3><span class="sb-tot">${sbFmt((sc.by[k]||[]).reduce((s,r) => s + r.a, 0))} ريال</span></div>
     ${pays || `<p class="sb-empty">${B.debts.length ? 'لا دفعات في هذا الشهر.' : 'لا ديون مسجلة. أضفها من تبويب «الديون».'}</p>`}
@@ -2246,11 +2256,10 @@ function sbVLog(){
   const B = sbS(), c = sbCur(), ks = Object.keys(B.months).sort(); let endK = sbAdd(c,11); if(ks[ks.length-1] > endK) endK = ks[ks.length-1];
   const sc = sbSched(); let rs = '', cs = 0, ci = 0;
   for(let k = B.start; k <= endK; k = sbAdd(k,1)){ const t = sbTot(k), m = sbGetM(k), d = (sc.by[k]||[]).reduce((s,r) => s + r.a, 0); if(k <= c){ cs += t.s; ci += t.i; }
-    rs += `<tr class="${k===c?'c':''}"><td>${sbLabS(k)}</td><td class="n">${sbFmt(t.inc)}</td><td class="n">${sbFmt(t.exp)}</td><td class="n ${t.sur<0?'sb-neg':''}">${sbFmt(t.sur)}</td><td class="n">${sbFmt(t.s)}</td><td class="n">${sbFmt(t.i)}</td><td class="n">${sbFmt(d)}</td><td>${m.closed ? 'مقفل' : k===c ? 'حالي' : 'تقديري'}</td></tr>`; }
+    rs += `<tr class="${k===c?'c':''}"><td>${sbLabS(k)}</td><td class="n">${sbFmt(t.inc)}</td><td class="n">${sbFmt(t.exp)}</td><td class="n ${t.sur<0?'sb-neg':''}">${sbFmt(t.sur)}</td><td class="n">${sbFmt(t.s)}</td><td class="n">${sbFmt(t.i)}</td><td class="n">${sbFmt(d)}</td></tr>`; }
   const yr = c.slice(0,4); let yi = 0, ye = 0; for(let k = yr+'-01'; k <= yr+'-12'; k = sbAdd(k,1)) if(k >= B.start){ const t = sbTot(k); yi += t.inc; ye += t.exp; }
-  return `<div class="sb-stats"><div class="sb-stat"><span>رصيد الادّخار حتى الآن</span><b>${sbFmt(cs)}</b></div><div class="sb-stat"><span>رصيد التثمير حتى الآن</span><b>${sbFmt(ci)}</b></div><div class="sb-stat"><span>دخل ${yr} (مع التقدير)</span><b>${sbFmt(yi)}</b></div><div class="sb-stat"><span>مصاريف ${yr} (مع التقدير)</span><b>${sbFmt(ye)}</b></div></div>
-  <section class="sb-card"><div class="sb-ch"><h3>الشهور</h3><span class="sb-hd">الشهور القادمة تقدير من آخر شهر</span></div>
-  <div class="sb-scroll"><table><thead><tr><th>الشهر</th><th class="n">الدخل</th><th class="n">المصاريف</th><th class="n">الفائض</th><th class="n">ادّخار</th><th class="n">تثمير</th><th class="n">ديون</th><th>الحالة</th></tr></thead><tbody>${rs}</tbody></table></div></section>`;
+  return `<section class="sb-card"><h3 class="sb-ttl">الميزانية</h3>
+  <div class="sb-scroll"><table class="sb-lg"><thead><tr><th>الشهر</th><th class="n">دخل</th><th class="n">مصاريف</th><th class="n">فائض</th><th class="n">ادّخار</th><th class="n">تثمير</th><th class="n">ديون</th></tr></thead><tbody>${rs}</tbody></table></div></section>`;
 }
 function sbVSched(id){
   const B = sbS(), sc = sbSched(), d = B.debts.find(x => x.id===id); if(!d){ UI.sbD = null; return viewSababa(); }
