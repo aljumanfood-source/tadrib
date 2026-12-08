@@ -490,6 +490,18 @@ nav.tabs.sbnav button[aria-current="page"]::before{content:"";position:absolute;
 .sb .sb-etile input.am{text-align:center;direction:ltr;font-size:1.15rem;font-weight:700;color:var(--prim);background:var(--card)}
 .sb-etile .ft{display:flex;align-items:center;justify-content:space-between}
 .sb-etile .ft .sb-rep{min-height:30px}.sb-etile .ft .sb-x{height:30px;width:30px}
+.sb-ir{border-top:1px solid var(--line)}.sb-ir:first-of-type{border-top:0}
+.sb-irh{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 2px;color:var(--text);text-align:start;cursor:pointer}
+.sb-irh b{flex:1;font-size:1rem}.sb-irh .am{font-weight:700;color:var(--prim);white-space:nowrap}.sb-irh .ch{color:var(--muted);font-size:.8rem}
+.sb-ird{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--air-soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.88rem}
+.sb-ird .sb-btn{margin-inline-start:auto;min-height:38px}
+.sb-inew{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--air-soft);border-radius:12px;padding:12px;margin-top:8px}
+.sb-inew label:first-child{grid-column:1/-1}.sb-inew .bt{display:flex;gap:8px;align-items:end}
+.sb-etile{cursor:pointer;color:var(--text);font:inherit}
+.sb-etile .nm{font-size:1rem}.sb-etile .amv{font-size:1.3rem;color:var(--prim)}
+.sb-etile.ed{border-color:var(--prim);background:var(--card);cursor:default}
+.sb-etile.ed .ft .sb-btn{min-height:34px;padding:4px 14px}
+.sb-etile:disabled{cursor:default;opacity:1}
 .sb-etile.add{justify-content:center;align-items:center;border:1.5px dashed var(--prim);background:none;color:var(--prim);font-size:1.6rem;min-height:120px;cursor:pointer}
 .sb-etile.add span{font-size:.9rem}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs.sbnav button[aria-current="page"]{color:#E0B04A}}
@@ -2263,18 +2275,20 @@ function sbVMonth(){
     <div class="sb-leg"><span style="--c:var(--sbt)">ادّخار ${sbFmt(t.s)}</span><span style="--c:var(--amber)">تثمير ${sbFmt(t.i)}</span><span style="--c:var(--bad)">قضاء دين ${sbFmt(t.d)}</span>${t.free>0?`<span style="--c:var(--line)">غير موزّع ${sbFmt(t.free)}</span>`:''}</div>
   </section>
   <section class="sb-card"><div class="sb-ch"><h3>الأقساط الشهرية</h3><span class="sb-tot">${sbFmt(sbSum(inst))} ريال</span></div>
-    ${inst.map(x => { const g = B.inst.find(y => y.id===x.id), e2 = ed && g, left = sbDiff(k, x.e) + 1;
-      return `<div class="sb-row sb-irow"><input aria-label="اسم القسط" value="${esc(x.n)}" data-sbl="inst" data-id="${x.id}" data-f="n" ${e2?'':'disabled'}>
-      <input type="number" inputmode="decimal" aria-label="القسط الشهري" value="${x.a||''}" placeholder="0" data-sbl="inst" data-id="${x.id}" data-f="a" ${e2?'':'disabled'}>
-      ${e2 ? `<button class="sb-x" data-act="sb_del" data-l="inst" data-v="${x.id}" aria-label="حذف">×</button>` : '<span></span>'}
-      <div class="sb-iend"><span>ينتهي</span><input type="month" value="${esc(x.e)}" min="${k}" data-sbl="inst" data-id="${x.id}" data-f="e" ${e2?'':'disabled'} aria-label="شهر نهاية القسط"><span>${left > 1 ? `باقٍ ${left} أشهر` : 'آخر شهر'}</span></div></div>`; }).join('') || '<p class="sb-empty">لا أقساط في هذا الشهر.</p>'}
-    ${ed ? '<button class="sb-add" data-act="sb_addinst">+ قسط جديد</button>' : ''}</section>
+    ${inst.map(x => { const g = B.inst.find(y => y.id===x.id), e2 = ed && g, left = sbDiff(k, x.e) + 1, op = UI.sbI===x.id;
+      return `<div class="sb-ir${op?' op':''}"><button class="sb-irh" data-act="sb_ied" data-v="${x.id}"><b>${esc(x.n)}</b><span class="am">${sbFmt(x.a)} ريال</span><span class="ch">${op?'▴':'▾'}</span></button>
+      ${op ? `<div class="sb-ird"><span>يبدأ: <b>${g ? sbLab(g.s) : '—'}</b></span><span>ينتهي: <b>${sbLab(x.e)}</b></span><span>${left > 1 ? `باقٍ ${left} أشهر مع هذا الشهر` : 'هذا آخر شهر للقسط'}</span>
+        ${e2 ? `<button class="sb-btn gh" style="color:var(--bad)" data-act="sb_del" data-l="inst" data-v="${x.id}">حذف القسط</button>` : ''}</div>` : ''}</div>`; }).join('') || (UI.sbI==='new' ? '' : '<p class="sb-empty">لا أقساط في هذا الشهر.</p>')}
+    ${ed && UI.sbI==='new' ? `<div class="sb-inew"><label><span class="sb-hd">اسم القسط</span><input id="sbin" placeholder="مثل: سيارة"></label><label><span class="sb-hd">القسط الشهري</span><input id="sbia" type="number" inputmode="decimal" placeholder="0"></label>
+      <label><span class="sb-hd">آخر شهر للقسط</span><input id="sbie" type="month" min="${k}" value="${sbAdd(k,11)}"></label><div class="bt"><button class="sb-btn" data-act="sb_instok">اعتماد</button><button class="sb-btn gh" data-act="sb_ied" data-v="new">إلغاء</button></div></div>`
+      : ed ? '<button class="sb-add" data-act="sb_ied" data-v="new">+ قسط جديد</button>' : ''}</section>
   <section class="sb-card"><div class="sb-ch"><h3>المصاريف الشهرية</h3><span class="sb-tot">${sbFmt(sbSum(m.exp))} ريال</span></div>
-    <div class="sb-etiles">${m.exp.map(x => { const p0 = pv && pv.exp && pv.exp.find(y => y.n===x.n), up = p0 && x.a > p0.a;
-      return `<div class="sb-etile${up?' up':''}"><input class="nm" aria-label="اسم المصروف" value="${esc(x.n)}" data-sbl="exp" data-id="${x.id}" data-f="n" ${ed?'':'disabled'} placeholder="اسم المصروف">
-      <input class="am" type="number" inputmode="decimal" aria-label="المبلغ" value="${x.a||''}" placeholder="0" data-sbl="exp" data-id="${x.id}" data-f="a" ${ed?'':'disabled'}>
-      <div class="ft"><label class="sb-rep"><input type="checkbox" data-sbl="exp" data-id="${x.id}" data-f="rep" ${x.rep?'checked':''} ${ed?'':'disabled'}>شهريًا</label>${ed ? `<button class="sb-x" data-act="sb_del" data-l="exp" data-v="${x.id}" aria-label="حذف">×</button>` : ''}</div>
-      ${up ? `<span class="sb-up" style="font-size:.72rem">+${sbFmt(x.a-p0.a)} عن الشهر الماضي</span>` : ''}</div>`; }).join('')}
+    <div class="sb-etiles">${m.exp.map(x => { const p0 = pv && pv.exp && pv.exp.find(y => y.n===x.n), up = p0 && x.a > p0.a, upn = up ? `<span class="sb-up" style="font-size:.72rem">+${sbFmt(x.a-p0.a)} عن الشهر الماضي</span>` : '';
+      if(ed && UI.sbX===x.id) return `<div class="sb-etile ed"><input class="nm" aria-label="اسم المصروف" value="${esc(x.n)}" data-sbl="exp" data-id="${x.id}" data-f="n" placeholder="اسم المصروف">
+      <input class="am" type="number" inputmode="decimal" aria-label="المبلغ" value="${x.a||''}" placeholder="0" data-sbl="exp" data-id="${x.id}" data-f="a">
+      <label class="sb-rep" style="justify-content:center"><input type="checkbox" data-sbl="exp" data-id="${x.id}" data-f="rep" ${x.rep?'checked':''}>شهريًا</label>
+      <div class="ft"><button class="sb-btn" data-act="sb_xed" data-v="">تم</button><button class="sb-x" data-act="sb_del" data-l="exp" data-v="${x.id}" aria-label="حذف">🗑</button></div></div>`;
+      return `<button class="sb-etile${up?' up':''}" ${ed?`data-act="sb_xed" data-v="${x.id}"`:'disabled'}><b class="nm">${esc(x.n) || '—'}</b><b class="amv">${sbFmt(x.a)}</b><span class="sb-hd">${x.rep ? 'شهريًا' : 'هذا الشهر فقط'}</span>${upn}</button>`; }).join('')}
       ${ed ? '<button class="sb-etile add" data-act="sb_add" data-l="exp">+<span>مصروف</span></button>' : ''}</div>
     ${!m.exp.length && !ed ? '<p class="sb-empty">لا توجد مصاريف.</p>' : ''}</section>
   <section class="sb-card"><div class="sb-ch"><h3>توزيع الفائض</h3><span class="sb-hd">${used < 99.95 ? `باقٍ ${sbFmt(t.free)} ريال` : 'مكتمل ✓'}</span></div>
@@ -2342,13 +2356,18 @@ function sbAct(a, v, el){
   if(a==='sb_tab'){ if(UI.sbD){ UI.sbD = null; NAV.length = 0; } UI.sbT = v; UI.sbE = null; save(); render(); window.scrollTo(0,0); return; }
   else if(a==='sb_mon'){ UI.sbV = sbAdd(UI.sbV, +v); }
   else if(a==='sb_add'){ const m = sbMat(UI.sbV), it = {id:sbUid(), n:'', a:0, rep:l==='exp'}; m[l].push(it); if(it.rep) sbLater(UI.sbV).forEach(mm => mm[l].push(sbClone(it)));
-    save(); render(); const x = document.querySelector(`input[data-id="${it.id}"][data-f="n"]`); if(x) x.focus(); return; }
-  else if(a==='sb_addinst'){ const it = {id:sbUid(), n:'قسط جديد', a:0, s:UI.sbV, e:sbAdd(UI.sbV,11)}; B.inst.push(it);
-    save(); render(); const x = document.querySelector(`input[data-id="${it.id}"][data-f="n"]`); if(x){ x.focus(); x.select(); } return; }
+    if(l==='exp') UI.sbX = it.id; save(); render(); const x = document.querySelector(`input[data-id="${it.id}"][data-f="n"]`); if(x) x.focus(); return; }
+  else if(a==='sb_ied'){ UI.sbI = UI.sbI===v ? null : v; if(v==='new' && UI.sbI){ render(); const x = $('#sbin'); if(x) x.focus(); return; } }
+  else if(a==='sb_instok'){ const n = $('#sbin').value.trim(), am = sbNum($('#sbia').value), e = $('#sbie').value || sbAdd(UI.sbV,11);
+    if(!n || !am){ toast('اكتب اسم القسط ومبلغه'); return; } B.inst.push({id:sbUid(), n, a:am, s:UI.sbV, e: e < UI.sbV ? UI.sbV : e}); UI.sbI = null; toast('اعتُمد القسط'); }
+  else if(a==='sb_xed'){ const m = sbMat(UI.sbV), cur = m.exp.find(x => x.id===UI.sbX);
+    if(cur && !cur.n && !cur.a){ m.exp = m.exp.filter(x => x !== cur); sbLater(UI.sbV).forEach(mm => mm.exp = mm.exp.filter(x => x.id!==cur.id)); }
+    UI.sbX = v || null; }
   else if(a==='sb_del'){
     if(l==='inst') B.inst = B.inst.filter(x => x.id!==v);
     else if(l==='debt'){ B.debts = B.debts.filter(x => x.id!==v); UI.sbE = null; }
     else { const m = sbMat(UI.sbV); m[l] = m[l].filter(x => x.id!==v); sbLater(UI.sbV).forEach(mm => mm[l] = mm[l].filter(x => x.id!==v)); }
+    if(l==='inst') UI.sbI = null; if(l==='exp') UI.sbX = null;
     toast('حُذف البند');
   }
   else if(a==='sb_adddebt'){ const n = $('#sbnn').value.trim(), am = sbNum($('#sbna').value); if(!n || !am){ toast('اكتب اسم الدائن والمبلغ'); return; }
