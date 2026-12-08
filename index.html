@@ -2263,11 +2263,16 @@ function sbVMonth(){
     ${k > c && pays ? '<p class="sb-hd">زر «تم» يظهر حين يأتي هذا الشهر.</p>' : ''}</section>`;
 }
 function sbWhy(){
-  /* why the debt share is not the same every month (installments ending, one-off items) */
-  const B = sbS(), c = sbCur(), d0 = sbTot(c).d, out = [];
-  for(let k = sbAdd(c,1), n = 0; n < 60; n++, k = sbAdd(k,1)){ const d = sbTot(k).d; if(Math.abs(d - d0) > 0.5){
-    const gone = sbInst(sbAdd(k,-1)).filter(x => !sbInst(k).some(y => y.id===x.id)).map(x => 'انتهاء قسط «'+x.n+'»');
-    out.push(`من ${sbLab(k)} يصبح نصيب الدين ${sbFmt(d)} ريال${gone.length ? ' بسبب '+gone.join(' و') : ''}.`); break; } }
+  /* every month in the next 5 years where the debt share changes, and why */
+  const c = sbCur(), out = []; let prev = sbTot(c), pk = c;
+  for(let k = sbAdd(c,1), n = 0; n < 60 && out.length < 5; n++, k = sbAdd(k,1)){ const t = sbTot(k); if(Math.abs(t.d - prev.d) > 0.5){
+    const why = [], gone = sbInst(pk).filter(x => !sbInst(k).some(y => y.id===x.id));
+    gone.forEach(x => why.push('انتهاء قسط «'+x.n+'» ('+sbFmt(x.a)+' ريال)'));
+    const di = t.inc - prev.inc, de = t.exp - prev.exp + sbSum(gone);
+    if(Math.abs(di) > 0.5) why.push((di > 0 ? 'زيادة' : 'نقص')+' الدخل '+sbFmt(Math.abs(di))+' ريال (دخل غير شهري لا يتكرر)');
+    if(Math.abs(de) > 0.5) why.push((de > 0 ? 'زيادة' : 'نقص')+' المصاريف '+sbFmt(Math.abs(de))+' ريال (مصروف غير معلَّم «شهريًا» لا يتكرر)');
+    out.push(`من ${sbLab(k)} يصبح نصيب الدين ${sbFmt(t.d)} ريال${why.length ? ' بسبب '+why.join(' و') : ''}.`); }
+    prev = t; pk = k; }
   return out;
 }
 function sbVDebts(){
