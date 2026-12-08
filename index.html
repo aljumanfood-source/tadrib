@@ -474,7 +474,7 @@ header.top .iconbtn{color:var(--muted)}
 .sb{--prim:#B07D12;--air-soft:#F7ECD2;--sbr:var(--bad);--sbg:var(--ok);--sbt:#1E9E8F;--sba:#E3A21A;--sbs:var(--air-soft)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sb{--prim:#E0B04A;--air-soft:#3A2F14}}
 :root[data-theme="dark"] .sb{--prim:#E0B04A;--air-soft:#3A2F14}
-.sbnav .in{grid-template-columns:repeat(3,1fr)!important}
+.sbnav .in{grid-template-columns:repeat(var(--n,3),1fr)!important}
 nav.tabs.sbnav{background:#8A6210;border-top:0;box-shadow:0 -6px 18px -10px rgba(90,60,0,.6)}
 nav.tabs.sbnav button{color:#F3E3BF;font-size:.82rem;font-weight:600;gap:3px;padding:10px 4px 9px}
 nav.tabs.sbnav button[aria-current="page"]{color:#fff}
@@ -1110,9 +1110,9 @@ function render(){
   const inc = openReqs().length;
   const tabs = [['task','مهمة',I.task,tkLeft()],['tz','تزكية',I.sprout,0],['inv','ورشة',I.board,0],HIDE_REQ ? ['learn','فكرة',I.idea,0] : ['req','الطلبات',I.inbox,inc],['blagh','مصابرة',I.blagh,0]];
   const nav = document.querySelector('nav.tabs'), sbBar = UI.tab==='sb';
-  nav.classList.toggle('sbnav', sbBar);
+  nav.classList.toggle('sbnav', sbBar); nav.style.setProperty('--n', onlyTab() ? 2 : 3);
   if(sbBar){ nav.hidden = false; document.querySelector('.app').classList.remove('nonav'); const T = UI.sbT || 'm';
-    $('#tabs').innerHTML = [['m','الشهر',I.blagh],['d','الديون',I.wallet],['l','السجل',I.book]].map(([k,l,ic]) => `<button data-act="sb_tab" data-v="${k}" ${T===k && !UI.sbD?'aria-current="page"':''}>${ic}<span>${l}</span></button>`).join(''); return; }
+    $('#tabs').innerHTML = [['m','الشهر',I.blagh],['d','الديون',I.wallet]].concat(onlyTab() ? [] : [['l','السجل',I.book]]).map(([k,l,ic]) => `<button data-act="sb_tab" data-v="${k}" ${T===k && !UI.sbD?'aria-current="page"':''}>${ic}<span>${l}</span></button>`).join(''); return; }
   $('#tabs').innerHTML = tabs.map(([k,l,ic,b]) => `<button data-act="tab" data-v="${k}" ${UI.tab===k?'aria-current="page"':''}>${ic}<span>${l}</span>${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 }
 
@@ -2239,7 +2239,7 @@ function viewSababa(){
   if(sbClosePast()) save();
   if(!UI.sbV || UI.sbV < sbS().start) UI.sbV = sbCur() < sbS().start ? sbS().start : sbCur();
   if(UI.sbD) return sbVSched(UI.sbD);
-  const T = UI.sbT || 'm';
+  let T = UI.sbT || 'm'; if(T==='l' && onlyTab()) T = UI.sbT = 'm';
   return `<div class="sb"><h1 style="margin-bottom:2px">سَبَبًا</h1><p class="sb-sub">محفظتك المالية، أدرها بحكمة</p>
   ${T==='m' ? sbVMonth() : T==='d' ? sbVDebts() : sbVLog()}</div>`;
 }
@@ -2353,6 +2353,7 @@ function sbText(id){
 }
 function sbAct(a, v, el){
   const B = sbS(), l = el.dataset.l;
+  if(a==='sb_tab' && v==='l' && onlyTab()) return;
   if(a==='sb_tab'){ if(UI.sbD){ UI.sbD = null; NAV.length = 0; } UI.sbT = v; UI.sbE = null; save(); render(); window.scrollTo(0,0); return; }
   else if(a==='sb_mon'){ UI.sbV = sbAdd(UI.sbV, +v); }
   else if(a==='sb_add'){ const m = sbMat(UI.sbV), it = {id:sbUid(), n:'', a:0, rep:l==='exp'}; m[l].push(it); if(it.rep) sbLater(UI.sbV).forEach(mm => mm[l].push(sbClone(it)));
@@ -2396,6 +2397,10 @@ document.addEventListener('change', e => {
   save(); render();
 });
 document.addEventListener('input', e => { if(e.target.dataset.sbpay) sbDraft[e.target.dataset.sbpay] = e.target.value; });
+/* keep every edit: when the app is hidden or closed, commit the field being typed in and save */
+const flushSave = () => { if(!SESSION) return; const a = document.activeElement; if(a && a.dataset && (a.dataset.sbl || a.dataset.sbpay) && a.blur) a.blur(); save(); };
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='hidden') flushSave(); });
+window.addEventListener('pagehide', flushSave);
 
 
 /* تزكية: قيام الليل ومصادر الذكر */
