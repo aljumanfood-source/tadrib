@@ -1,0 +1,7 @@
+{
+  "name": "tazkiya-tests",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test --test-concurrency=1 app.test.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
