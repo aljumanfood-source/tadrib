@@ -215,3 +215,8 @@ document.addEventListener('input', e => {
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeSheet(); });
 wInit();
 render();
+
+/* offline support: a service worker keeps a copy of the app files (see /sw.js) */
+if('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+}

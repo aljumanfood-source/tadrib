@@ -93,3 +93,25 @@ test('saved data from before the update still loads', async () => {
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('every file the offline copy needs exists', () => {
+  const fs = require('fs'), path = require('path');
+  const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
+  const files = JSON.parse(sw.match(/const APP_FILES = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
+  for(const f of files){ if(f === '/') continue; assert.ok(fs.existsSync(path.join(__dirname, '..', f)), 'missing ' + f); }
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for(const m of html.matchAll(/(?:src|href)="(\/(?:js|css)\/[^"]+)"/g)) assert.ok(files.includes(m[1]), 'not in offline copy: ' + m[1]);
+});
+
+test('after one visit the app opens without internet', async () => {
+  const { ctx, page, errors } = await openApp(browser, server.url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(async () => (await caches.keys()).includes('tazkiya-v1') && (await (await caches.open('tazkiya-v1')).keys()).length >= 10);
+  await ctx.setOffline(true);
+  await page.reload();
+  await page.waitForSelector('.hrows', { timeout: 10000 });
+  await page.locator('.hrow[data-v="sb"]').click();
+  assert.match(await page.locator('main').innerText(), /الفائض|الدخل/);
+  assert.deepEqual(errors.filter(e => !/net::|Failed to fetch/.test(e)), []);
+  await ctx.close();
+});
